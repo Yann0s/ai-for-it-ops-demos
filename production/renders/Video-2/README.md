@@ -63,9 +63,34 @@ première tentative de promotion a échoué sur le piège DNS/IPv6 documenté da
 `ETAT.md` (AAAA publiques via SLAAC + DHCPv6 sur macvlan) — prise écartée du
 montage, leçon conservée.
 
+## Variante compressée (temps morts)
+
+`dc2-chapitre-deadtime.mp4` — les mêmes 6 scènes, mêmes specs, mêmes images, mais
+les plages où rien ne change à l'écran sont ramenées à un maintien court
+(`production/deadtime.py`) : **3 min 29,5 s → 1 min 54,5 s**, 6,0 → 4,3 Mo. Aucun
+changement d'écran perdu (26/28/5/6/8/3 avant et après, mesuré) et la dernière
+frame de chaque scène reste byte-identique au chapitre livré.
+
+Réglages : plage figée ≥ 3 s ramenée à 2,5 s, 1,2 s quand l'écran tenu est vide
+(moins de 1 % de pixels clairs dans la bande VM), 5 s pour l'état de fin de scène.
+Les vitesses d'encodage du chapitre livré sont reprises (0,889 · 0,897 · 1,0 · 1,0 ·
+1,0 · 0,893), donc le rythme des parties actives ne bouge pas.
+
+Reproductible : ajouter le bloc à la spec puis relancer `make_video.sh` — la
+compression s'enchaîne avant l'encodage.
+
+```json
+"deadtime": {"min_run_s": 3, "hold_s": 2.5, "hold_empty_s": 1.2, "final_hold_s": 5}
+```
+
+Le chapitre livré et ses scènes ne sont pas modifiés : cette variante est un rendu
+à part, et les specs de Video-2 ne portent volontairement pas de bloc `deadtime`
+(elles restent la recette exacte de ce qui est livré).
+
 ## Contenu
 
 - `dc2-chapitre-complet.mp4` — le chapitre complet
+- `dc2-chapitre-deadtime.mp4` — la variante compressée (temps morts)
 - `dc2-scene1..6.mp4` — les scènes individuelles
 - `specs/` — textes et cadrage de chaque composition
 - `timelines/` — les actions et leurs timings

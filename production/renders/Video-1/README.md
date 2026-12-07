@@ -50,9 +50,39 @@ Specs et timelines sont incluses : les prises sont rejouables à l'identique
 (`vm_capture.py <dir> <durée> <timeline>`, puis `make_video.sh`).
 L'artefact HTML interactif du chapitre vit dans `production/artifacts/chapitre-ad.html`.
 
+## Variante compressée (temps morts)
+
+`chapitre-ad-deadtime.mp4` — les mêmes 5 scènes, mêmes specs, mêmes images, mais
+les plages où rien ne change à l'écran sont ramenées à un maintien court
+(`production/deadtime.py`) : **3 min 04,5 s → 1 min 35 s**, 4,8 → 3,6 Mo. Aucun
+changement d'écran perdu (20/21/7/14/14 avant et après, mesuré) et la dernière
+frame de chaque scène reste byte-identique au chapitre livré.
+
+Réglages : plage figée ≥ 3 s ramenée à 2,5 s, 1,2 s quand l'écran tenu est vide
+(moins de 1 % de pixels clairs dans la bande VM), 5 s pour l'état de fin de scène.
+Les vitesses d'encodage du chapitre livré sont reprises (0,538 · 0,543 · 1,538 ·
+0,792 · 1,286), donc le rythme des parties actives ne bouge pas.
+
+La scène 3 est le cas extrême : le rendu livré tenait **un seul écran pendant
+50 s** (l'arbre OU / utilisateurs / groupe), d'où 60 s → 12 s. Si la liste finale
+s'y lit trop vite, monter `final_hold_s` à 7-8 s pour cette scène seulement — la
+clé est par spec.
+
+Reproductible : ajouter le bloc à la spec puis relancer `make_video.sh` — la
+compression s'enchaîne avant l'encodage.
+
+```json
+"deadtime": {"min_run_s": 3, "hold_s": 2.5, "hold_empty_s": 1.2, "final_hold_s": 5}
+```
+
+Le chapitre livré et ses scènes ne sont pas modifiés : cette variante est un rendu
+à part, et les specs de Video-1 ne portent volontairement pas de bloc `deadtime`
+(elles restent la recette exacte de ce qui est livré).
+
 ## Contenu
 
 - `chapitre-ad-complet.mp4` — le chapitre complet
+- `chapitre-ad-deadtime.mp4` — la variante compressée (temps morts)
 - `ad-scene1..5.mp4` — les scènes individuelles
 - `specs/` — textes et cadrage de chaque composition
 - `timelines/` — les actions et leurs timings (scène 4 : prises `4a` + `4b`)

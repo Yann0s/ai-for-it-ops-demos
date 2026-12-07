@@ -13,7 +13,16 @@ PY="${PY:-$HOME/.hermes/cache/scratch/vmrec-venv/bin/python}"
 mkdir -p "$COMPOSE_DIR"
 "$PY" "$(dirname "$0")/compose_wide.py" "$SPEC" "$FRAMES" "$COMPOSE_DIR"
 
-ffmpeg -y -framerate 2 -i "$COMPOSE_DIR/f_%04d.png" \
+# Temps morts : si la spec porte un bloc "deadtime", compresser les plages figées
+# avant l'encodage. Sans ce bloc, comportement inchangé (rendus déjà livrés rejouables).
+ENCODE_DIR="$COMPOSE_DIR"
+if jq -e 'has("deadtime")' "$SPEC" >/dev/null 2>&1; then
+  ENCODE_DIR="${COMPOSE_DIR}_dead"
+  "$PY" "$(dirname "$0")/deadtime.py" build "$COMPOSE_DIR" "$ENCODE_DIR" \
+    --spec="$SPEC" --fps=2 --speed="$SPEED"
+fi
+
+ffmpeg -y -framerate 2 -i "$ENCODE_DIR/f_%04d.png" \
   -vf "setpts=${SPEED}*PTS,fps=30" \
   -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -movflags +faststart \
   "$OUT"

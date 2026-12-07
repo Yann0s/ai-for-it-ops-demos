@@ -108,6 +108,44 @@ services:
     restart: always
     stop_grace_period: 2m
 
+  cli-02:
+    image: dockurr/windows
+    container_name: cli-02
+    environment:
+      VERSION: "11"
+      LANGUAGE: "French"
+      REGION: "fr-FR"
+      KEYBOARD: "fr"
+      USERNAME: "User02"
+      PASSWORD: "MCPdemo2024!"
+      RAM_SIZE: "8G"
+      CPU_CORES: "4"
+      DISK_SIZE: "64G"
+      DISK_FMT: "qcow2"
+      DHCP: "Y"
+      IP: "192.168.10.247"
+      GATEWAY: "192.168.10.254"
+      DNS: "192.168.10.241"
+      COMMAND: "call C:\\OEM\\install.bat"
+      LOG: "Y"
+      MONITOR: "telnet:0.0.0.0:7777,server,nowait,nodelay"
+      HOST_PORTS: "7777"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    device_cgroup_rules:
+      - 'c *:* rwm'
+    volumes:
+      - /vm-gold/dockur/cli-02:/storage
+      - ./oem-cli02:/oem
+    networks:
+      default:
+        ipv4_address: 192.168.10.246
+    restart: always
+    stop_grace_period: 2m
+
 networks:
   default:
     driver: macvlan

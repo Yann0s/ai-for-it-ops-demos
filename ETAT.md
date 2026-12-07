@@ -86,6 +86,22 @@ AAAA/IPv6 (voir section pièges) — elle n'est pas à monter.
 Servis sur `http://100.86.98.63:8099/` (Range OK). Specs dans
 `production/specs/dc2-scene{1..6}.json`.
 
+## CLI-02 (2e client Windows 11) — déployé le 28/11
+
+Conteneur `cli-02` (`.246`, guest **`.247`**), Windows 11 FR, User02, 8G/4vCPU,
+**disque 64 Go qcow2**, DNS vers `.241`, `install.bat` réseau+accès (pas de
+jonction : filmée séparément). Hostname **CLI-02** confirmé, IPv4-pur
+(RouterDiscovery + Dhcp Disabled, 0 globale), `nltest /dsgetdc` OK via SRV-DC2.
+Snapshot interne `Base-Cli02-2026-11-28` pris conteneur arrêté (état post-install
++ renommage ; le calibrage de tournage — langue US, console, auto-placement —
+n'est PAS dedans, refaire un snapshot après calibration si besoin).
+Prise passive : `/vm-gold/frames-cli02` (295 frames 1280×800, 1 frame/3 s).
+Helpers ubu1 : `/tmp/cli02.py`, `/tmp/putc2.py` (dérivés de srvdc.py/put.py).
+Pièges rencontrés : `C:\temp` absent sur VM neuve (mkdir avant SFTP) ; le
+redémarrage final d'install.bat a fait échouer le `-restart` du
+`rename-computer` (« arrêt système en cours ») — le renommage est quand même
+appliqué, vérifier `hostname` après le reboot.
+
 Les deux chapitres sont **versionnés dans le dépôt** :
 `production/renders/Video-1/` (chapitre AD) et `production/renders/Video-2/`
 (chapitre srv-dc2) — même structure que les `Clip-0.x` : MP4 des scènes +

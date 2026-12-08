@@ -146,6 +146,30 @@ services:
     restart: always
     stop_grace_period: 2m
 
+  srv-lnx01:
+    image: qemux/qemu
+    container_name: srv-lnx01
+    environment:
+      BOOT: "https://releases.ubuntu.com/26.04/ubuntu-26.04-live-server-amd64.iso"
+      DHCP: "Y"
+      DISK_SIZE: "32G"
+      RAM_SIZE: "4G"
+      CPU_CORES: "2"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    device_cgroup_rules:
+      - 'c *:* rwm'
+    volumes:
+      - /vm-gold/dockur/srv-lnx01:/storage
+    networks:
+      default:
+        ipv4_address: 192.168.10.248
+    restart: always
+    stop_grace_period: 2m
+
 networks:
   default:
     driver: macvlan

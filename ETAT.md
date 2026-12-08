@@ -184,6 +184,24 @@ local de l'autoinstall Ubuntu sera `ItOpsAdm` (sudo), root reste verrouillé.
 Le premier script de création a échoué en silence (bug Get-Random + ranges
 PowerShell, fixé et noté dans le skill).
 
+## SRV-LNX01 — serveur Linux dans le domaine (08/12)
+
+Deploye avec dockur/qemu (Ubuntu 26.04 LTS live server, install filmee,
+~590 frames). Conteneur .248, guest **.249**, RAM 4G, disque 32G qcow2,
+`DHCP: "Y"` pour le macvtap (la VM a sa propre MAC sur le LAN — contrairement
+aux Windows, dockur/qemu met la VM derriere un NAT interne par defaut).
+Compte local **itopsadm** (sudo, minuscules) — le mot de passe local a ete
+genere cote serveur (fichier /tmp/lnx-local.pw sur ubu1, jamais expose).
+
+Integre au domaine : realmd/SSSD, `realm join aiitops.local -U ItOpsAdm`
+(configured: kerberos-member, objet SRV-LNX01 dans l'AD, sssd actif).
+Resolutions en chemin : systemd-resolved **REFUSED** les requetes .local
+(mDNS reserve) → contournement : resolved desactive, /etc/resolv.conf
+directement sur 192.168.10.241. IP statique .249 au netplan (le .31 DHCP
+est hors de la route /28 du shim macvlan-host d'ubu1, donc injoignable).
+Le compte WinRM du futur MCP : `AIITOPS\ItOpsAdm` (le mot de passe transfere
+du DC vers ubu1 par fichiers, jamais dans le contexte de l'agent).
+
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 
 Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran

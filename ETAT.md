@@ -125,6 +125,29 @@ tâches one-shot supprimées. Frappe VNC : mapper AZERTY de `vm_capture.py`
 étendu aux **chiffres** (Shift + keysym) ; sur layout US tout passe en direct ;
 `\` non typable en AZERTY → chemins en slash avant (PowerShell les accepte).
 
+## Scène GPO « fond d'écran Mistral » sur CLI-02 (28/11)
+
+Prise : `/vm-gold/frames-gpo` (1622 frames, 495 Mo). Déroulé : GPMC ouverte
+via `runas` depuis le client → GPO **« Fond Ecran Mistral »** créée et liée au
+domaine → GPME : Configuration utilisateur → Modèles d'administration →
+**Bureau → Bureau** → « Papier peint du Bureau » → Activé + UNC
+`\\srv-dc\NETLOGON\mistral-wallpaper.jpg` (logo M gradient déposé sur NETLOGON)
+→ `gpupdate /force` sans erreur → déconnexion User02 → connexion
+**AIITOPS\administrateur** → le fond d'écran Mistral est appliqué ✓.
+
+Leçons : la stratégie s'appelle **« Papier peint du Bureau »** (pas « Fond
+d'écran ») et vit dans **Bureau → Bureau** (Desktop\Desktop) — vérifier les
+chemins ADMX dans `C:\Windows\PolicyDefinitions\desktop.admx` (parentCategory)
+avant de chercher dans l'arbre. Le champ de saisie des dialogues perd les
+**3 premiers caractères** frappés après un clic (le Home ne compense pas
+toujours) : **coller par presse-papiers** (VBS `Set-Clipboard` + Ctrl+V) est
+le canal fiable pour tout texte long. Le presse-papiers est **par session** :
+il est vidé à la déconnexion — au login (aucune session), seul la frappe
+directe fonctionne. Le clic simple sur les rangées des listes MMC vise
+régulièrement une rangée plus haut : utiliser les boutons
+« Paramètre précédent/suivant » du dialogue ouvert pour naviguer entre
+stratégies sans re-cliquer dans la liste.
+
 Les deux chapitres sont **versionnés dans le dépôt** :
 `production/renders/Video-1/` (chapitre AD) et `production/renders/Video-2/`
 (chapitre srv-dc2) — même structure que les `Clip-0.x` : MP4 des scènes +

@@ -102,6 +102,29 @@ redémarrage final d'install.bat a fait échouer le `-restart` du
 `rename-computer` (« arrêt système en cours ») — le renommage est quand même
 appliqué, vérifier `hostname` après le reboot.
 
+## Jonction au domaine de CLI-02 — scène « agent guide, opérateur clique » (28/11)
+
+Prise filmée : `/vm-gold/frames-join2` (**609 frames**, 1 fps, 111 Mo). Déroulé :
+Vibe 3.2.1 lancé dans la console WT (session interactive), consigne « jonction en
+mode graphique, l'opérateur clique » ; Vibe vérifie le workgroup et ouvre
+`sysdm.cpl` ; l'agent Hermes pilote la GUI via VNC (Modifier → Domaine →
+`aiitops.local` → OK) ; mot de passe collé via **presse-papiers** rempli par une
+tâche VBS cachée lisant `cred-admin.txt` (jamais affiché ni dans le chat ni dans
+le contexte) ; « Bienvenue dans le domaine » → Redémarrer maintenant via le GUI.
+Vérifié après reboot : `PartOfDomain=True`, `nltest` OK.
+**Le secret ne doit jamais passer par la frappe VNC ni par SendKeys d'une tâche** :
+SendKeys d'une tâche /IT va dans la console de la tâche (elle prend le focus),
+pas dans le dialogue. Canal fiable : presse-papiers de session + Ctrl+V VNC.
+Clavier de CLI-02 passé en **US** (`Set-WinUserLanguageList` + `Set-WinDefaultInputMethodOverride`
++ reboot via `docker restart`, le `shutdown` de tâche /IT est silencieusement
+inefficace) ; WT `launchMode: maximized` + fonte 16 dans settings.json ;
+fenêtre placée par Win+Up VNC (le ShowWindow d'une tâche ne colle pas).
+Snapshot `CLI-02_OK_CLI-IA` pris avant la jonction (état agents installés,
+workgroup). `cred-admin.txt` supprimé après usage, presse-papiers nettoyé,
+tâches one-shot supprimées. Frappe VNC : mapper AZERTY de `vm_capture.py`
+étendu aux **chiffres** (Shift + keysym) ; sur layout US tout passe en direct ;
+`\` non typable en AZERTY → chemins en slash avant (PowerShell les accepte).
+
 Les deux chapitres sont **versionnés dans le dépôt** :
 `production/renders/Video-1/` (chapitre AD) et `production/renders/Video-2/`
 (chapitre srv-dc2) — même structure que les `Clip-0.x` : MP4 des scènes +

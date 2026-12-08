@@ -58,6 +58,15 @@ def type_text(c, text, layout="us", delay=0.03):
         if ch == " ":
             c.keyPress("space")
         elif layout == "azerty":
+            if ch.isdigit():
+                # chiffre AZERTY : la touche ne donne le chiffre qu'avec Shift
+                c.keyDown("shift")
+                time.sleep(0.09)
+                c.keyPress(ch)
+                c.keyUp("shift")
+                time.sleep(0.07)
+                time.sleep(delay)
+                continue
             ks = AZERTY_TO_US.get(ch)
             if ks is None:
                 raise ValueError(f"caractere non typable en AZERTY: {ch!r}")

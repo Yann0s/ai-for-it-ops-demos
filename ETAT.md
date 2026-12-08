@@ -148,6 +148,28 @@ régulièrement une rangée plus haut : utiliser les boutons
 « Paramètre précédent/suivant » du dialogue ouvert pour naviguer entre
 stratégies sans re-cliquer dans la liste.
 
+## Scène MCP/Vibe depuis le client (28/11)
+
+Prise : `/vm-gold/frames-mcp` (250 frames, 19 Mo). Déroulé : Vibe 3.2.1 lancé
+dans la session **AIITOPS\administrateur** (GLM 5.3 Flash Mistral Hosted,
+auto-approve) ; consigne « computer use : ouvre ADUC et montre les deux
+contrôleurs » ; Vibe a ouvert **ADUC** lui-même, vérifié l'inventaire des DC
+via **PowerShell en lecture seule** (tableau : SRV-DC .241 / SRV-DC2 .245,
+Default-First-Site-Name) et guidé l'opérateur pour la navigation GUI
+(Domain Controllers → les deux DC affichés ✓).
+
+**Nuance importante** : Vibe (plan Free/hosted) n'a pas d'outil computer-use
+connecté dans cette session — il le dit lui-même (« pas de capture d'écran ni
+de pilotage souris/clavier ; il faudrait un outil de type computer-use
+connecté »). La scène filmée = l'agent ouvre la console, exécute l'inventaire
+PowerShell et guide l'opérateur dans la GUI. Si un plan Vibe supérieur active
+le computer-use, refilmable en pilotage 100 % agent.
+
+**Session domaine sur CLI-02** : les tâches planifiées doivent être créées
+avec `/ru AIITOPS\administrateur /rp <mdp>` (les tâches User02 ne tournent
+plus quand administrateur est logué) — et le `schtasks /run` doit alors être
+exécuté dans le contexte administrateur.
+
 Les deux chapitres sont **versionnés dans le dépôt** :
 `production/renders/Video-1/` (chapitre AD) et `production/renders/Video-2/`
 (chapitre srv-dc2) — même structure que les `Clip-0.x` : MP4 des scènes +

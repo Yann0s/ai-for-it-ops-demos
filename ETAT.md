@@ -170,6 +170,20 @@ avec `/ru AIITOPS\administrateur /rp <mdp>` (les tâches User02 ne tournent
 plus quand administrateur est logué) — et le `schtasks /run` doit alors être
 exécuté dans le contexte administrateur.
 
+## Le compte d'administration dédié `AIITOPS\ItOpsAdm` (28/11)
+
+Créé sur SRV-DC : utilisateur activé, membre des Admins du domaine (ajout par
+SID well-known — le SAMAccountName du groupe est localisé en français),
+`PasswordNeverExpires`. Le mot de passe (24 caractères) a été **généré côté
+serveur** et écrit dans `C:\temp\itopsadm.txt` sur SRV-DC — jamais dans le
+chat ni dans le contexte de l'agent. Destiné à remplacer
+`AIITOPS\Administrateur` partout : le `.env` des serveurs MCP (WINRM_*), les
+tâches planifiées, les prises. À transférer vers `SRV-LNX01` à son déploiement
+(puis supprimer du DC). **IlOpsAdm remplace aussi le root Linux** : le compte
+local de l'autoinstall Ubuntu sera `ItOpsAdm` (sudo), root reste verrouillé.
+Le premier script de création a échoué en silence (bug Get-Random + ranges
+PowerShell, fixé et noté dans le skill).
+
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 
 Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran

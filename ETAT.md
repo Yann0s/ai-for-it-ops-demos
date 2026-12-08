@@ -170,6 +170,25 @@ avec `/ru AIITOPS\administrateur /rp <mdp>` (les tâches User02 ne tournent
 plus quand administrateur est logué) — et le `schtasks /run` doit alors être
 exécuté dans le contexte administrateur.
 
+## Montage du chapitre CLI-02 — 4 vidéos (28/11)
+
+Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran
+visible, cotes noirs) — mêmes specs/pipeline que Video-1/Video-2 :
+
+| Rendu | Durée | Taille |
+|---|---|---|
+| `Video-3/cli02-join.mp4` — jonction guidée | 2 min 20 | 2,78 Mo |
+| `Video-4/cli02-rsat.mp4` — RSAT + MMC à distance | 3 min 17 | 3,08 Mo |
+| `Video-5/cli02-gpo.mp4` — GPO fond d'écran Mistral | 2 min 47 | 4,16 Mo |
+| `Video-6/cli02-mcp.mp4` — Vibe pilote le domaine | 52 s | 0,60 Mo |
+
+Total : 9 min 16 s. Specs dans chaque dossier + `production/specs/cli02-*.json`.
+Segmentation : planches de repérage générées sur ubu1 (`/tmp/sheets.py`),
+pillarbox par `build_cli02_seqs.py` (VPS), rendu `make_video.sh`.
+`production/serve.py` : le serveur HTTP de diffusion est désormais **dans le
+dépôt** (l'ancien vivait dans /tmp purgé) — lancer depuis `production/renders/`.
+`frames-mcp2` (tentative computer-use) abandonnée, reste sur ubu1.
+
 Les deux chapitres sont **versionnés dans le dépôt** :
 `production/renders/Video-1/` (chapitre AD) et `production/renders/Video-2/`
 (chapitre srv-dc2) — même structure que les `Clip-0.x` : MP4 des scènes +

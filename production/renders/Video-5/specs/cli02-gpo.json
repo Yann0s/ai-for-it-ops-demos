@@ -1,0 +1,32 @@
+{
+  "title": "hermes  ▸  cli-02  ▸  gpo fond d ecran",
+  "prompt": [
+    "> imposer le fond d ecran mistral par gpo"
+  ],
+  "bullets": [
+    "gpo « fond ecran mistral » creee et liee au domaine",
+    "papier peint du bureau : \\\\\\\\srv-dc\\\\netlogon\\\\mistral-wallpaper.jpg"
+  ],
+  "command": "PS> gpupdate /force",
+  "result_label": "FOND D ECRAN APPLIQUE",
+  "results": [
+    "strategie « papier peint du bureau » : active",
+    "deconnexion user02 -> connexion aiitops administrateur",
+    "le logo mistral s affiche plein ecran"
+  ],
+  "prompt_rule": "none",
+  "layout": {
+    "prompt_h": 236,
+    "vm_h": 662
+  },
+  "crop": [
+    0,
+    0,
+    1920,
+    662
+  ],
+  "footer": [
+    "hermes  ·  AI for IT & OPS",
+    "Windows 11 · client aiitops.local"
+  ]
+}

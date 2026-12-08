@@ -1,0 +1,32 @@
+{
+  "title": "hermes  ▸  cli-02  ▸  jonction au domaine",
+  "prompt": [
+    "> joindre cli-02 au domaine aiitops.local en mode graphique"
+  ],
+  "bullets": [
+    "vibe ouvre la console sysdm.cpl et guide l operateur",
+    "identifiants du domaine pre-etapes dans un fichier local"
+  ],
+  "command": "PS> sysdm.cpl -> domaine aiitops.local",
+  "result_label": "BIENVENUE DANS LE DOMAINE",
+  "results": [
+    "« bienvenue dans le domaine aiitops.local »",
+    "redemarrage applique depuis la gui",
+    "partofdomain = true · nltest ok"
+  ],
+  "prompt_rule": "none",
+  "layout": {
+    "prompt_h": 236,
+    "vm_h": 662
+  },
+  "crop": [
+    0,
+    0,
+    1920,
+    662
+  ],
+  "footer": [
+    "hermes  ·  AI for IT & OPS",
+    "Windows 11 · client aiitops.local"
+  ]
+}

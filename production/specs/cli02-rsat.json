@@ -1,0 +1,32 @@
+{
+  "title": "hermes  ▸  cli-02  ▸  rsat",
+  "prompt": [
+    "> installer rsat sur le poste d administration"
+  ],
+  "bullets": [
+    "ad ds · gpmc · dns — trois capacites windows",
+    "les consoles mmc pilotent le domaine a distance"
+  ],
+  "command": "PS> add-windowscapability -online -name rsat...",
+  "result_label": "3 CAPACITES INSTALLEES",
+  "results": [
+    "ad ds · gpmc · dns : installed, sans redemarrage",
+    "aduc ouverte depuis le client (runas domaine)",
+    "domain controllers : srv-dc + srv-dc2 listes"
+  ],
+  "prompt_rule": "none",
+  "layout": {
+    "prompt_h": 236,
+    "vm_h": 662
+  },
+  "crop": [
+    0,
+    0,
+    1920,
+    662
+  ],
+  "footer": [
+    "hermes  ·  AI for IT & OPS",
+    "Windows 11 · client aiitops.local"
+  ]
+}

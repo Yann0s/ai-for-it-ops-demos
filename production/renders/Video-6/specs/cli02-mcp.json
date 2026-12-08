@@ -1,0 +1,32 @@
+{
+  "title": "hermes  ▸  cli-02  ▸  vibe pilote le domaine",
+  "prompt": [
+    "> vibe : ouvre aduc et montre les deux controleurs"
+  ],
+  "bullets": [
+    "vibe 3.2.1 · glm 5.3 flash · session administrateur",
+    "l agent ouvre la console et verifie l inventaire"
+  ],
+  "command": "PS> vibe > ouvre aduc, domaine controllers",
+  "result_label": "LES 2 CONTROLLEURS DEPUIS LE CLIENT",
+  "results": [
+    "vibe lance dsa.msc lui-meme",
+    "inventaire powershell : srv-dc .241 / srv-dc2 .245",
+    "domain controllers affiche dans la mmc"
+  ],
+  "prompt_rule": "none",
+  "layout": {
+    "prompt_h": 236,
+    "vm_h": 662
+  },
+  "crop": [
+    0,
+    0,
+    1920,
+    662
+  ],
+  "footer": [
+    "hermes  ·  AI for IT & OPS",
+    "Windows 11 · client aiitops.local"
+  ]
+}

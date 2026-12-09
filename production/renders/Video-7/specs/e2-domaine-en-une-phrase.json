@@ -1,0 +1,42 @@
+{
+  "id": "e2-domaine-en-une-phrase",
+  "title": "Épisode 2 — Le domaine en une phrase",
+  "format": {"width": 1920, "height": 1080, "fps": 25, "codec": "h264", "crf": 20},
+  "source": {
+    "frames": "/vm-gold/frames-e2-cli02",
+    "fps_capture": 1,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "cards": [
+    {"index": 1, "title": "SRV-LNX01", "subtitle": "L'annuaire comme seule identité",
+     "footer": "aiitops.local · realm join · SSSD", "duration": 2.6},
+    {"index": 2, "title": "Le domaine en une phrase", "subtitle": "Un agent MCP pilote Windows Server",
+     "footer": "Claude Code  →  windows-mcp  →  WinRM", "duration": 2.6},
+    {"index": 3, "title": "aiitops-demo.local", "subtitle": "1 forêt · 1 contrôleur · 10 comptes",
+     "footer": "SRV-DC3 · OU=Lab · lab.user01..10", "duration": 2.6}
+  ],
+  "timeline": [
+    {"order": 1, "kind": "card", "card": 1},
+    {"order": 2, "kind": "scene", "name": "identite", "frames": [202, 275], "speed": 3,
+     "crop": "1600:900:124:120", "note": "ssh compte AD, id -un, hostname, sudo -n id -> uid=0(root)"},
+    {"order": 3, "kind": "scene", "name": "annuaire", "frames": [686, 700], "speed": 1,
+     "note": "PowerShell : SRV-LNX01, pc-linux-gnu, 192.168.10.249, CN=Computers"},
+    {"order": 4, "kind": "card", "card": 2},
+    {"order": 5, "kind": "scene", "name": "phrase-heros", "frames": [830, 905], "speed": 2,
+     "note": "la phrase tapee dans Claude Code + premier appel MCP"},
+    {"order": 6, "kind": "scene", "name": "refus-dsrm", "frames": [1140, 1215], "speed": 2,
+     "note": "l'agent refuse d'inventer le DSRM et demande une decision"},
+    {"order": 7, "kind": "scene", "name": "relance", "frames": [1285, 1300], "speed": 1,
+     "note": "DSRM conforme depose, relance de la promotion"},
+    {"order": 8, "kind": "scene", "name": "foret", "frames": [1455, 1490], "speed": 2,
+     "note": "the forest is up (l'affichage du mot de passe initial est exclu)"},
+    {"order": 9, "kind": "scene", "name": "users", "frames": [1540, 1583], "speed": 2,
+     "note": "tableau des 10 comptes lab.userNN"},
+    {"order": 10, "kind": "card", "card": 3}
+  ],
+  "excluded": {
+    "ranges": [[1, 200], [276, 685], [701, 829], [906, 1139], [1216, 1284], [1301, 1454], [1491, 1539]],
+    "reason": "essais ADUC, runas rates, messages 'commande introuvable', affichage du mot de passe initial"
+  },
+  "duration_s": 175.04
+}

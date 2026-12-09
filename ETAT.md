@@ -199,8 +199,31 @@ Resolutions en chemin : systemd-resolved **REFUSED** les requetes .local
 (mDNS reserve) → contournement : resolved desactive, /etc/resolv.conf
 directement sur 192.168.10.241. IP statique .249 au netplan (le .31 DHCP
 est hors de la route /28 du shim macvlan-host d'ubu1, donc injoignable).
-Le compte WinRM du futur MCP : `AIITOPS\ItOpsAdm` (le mot de passe transfere
+Le compte WinRM du futur MCP : `AIITOPS\ItOpsAdm` (le mot de passe transféré
 du DC vers ubu1 par fichiers, jamais dans le contexte de l'agent).
+
+## windows-mcp hébergé sur SRV-LNX01 — opérationnel (09/12)
+
+`uv` + `git clone` + `uv sync` dans `/home/itopsadm/windows-mcp`. Service
+systemd `windows-mcp.service` (démarrage auto) avec lanceur `run_http.py` :
+`build_server()` + monkey-patch functools (`host 0.0.0.0`, port 8000) car le
+Settings du SDK mcp ignore l'env dans cette version, et le transport du SDK
+officiel s'appelle `streamable-http` (pas `http`). Le `.env` (chmod 600) :
+WINRM_HOST=192.168.10.241, USER=ItOpsAdm, AUTH=ntlm (Kerberos non vérifié
+chez l'auteur — roadmap). Endpoint : `http://192.168.10.249:8000/mcp`.
+
+Claude Code (CLI-02, profil User02 — la session WinRM tourne sous `admin`,
+donc tout pilotage de Claude passe par **schtasks /ru User02**, les cmdlets
+ScheduledTasks étant refusés par CIM) : `claude mcp add --transport http
+--scope user windows ...` → **✓ Connected**. **Premier appel d'outil
+réussi** : win_system_info → SRV-DC, Windows Server 2022 (10.0.20348),
+l'agent complète avec l'escape hatch win_run_powershell. Piège d'auth :
+WINRM_AUTH avait hérité du marqueur de caviardage `***` des notes au lieu
+de `ntlm`.
+
+Secrets du lab déplacés en persistant : `/home/yannos/lab-secrets/`
+(lnx-local.pw, adpw.txt, user02.pw) — le /tmp d'ubu1 purge tout. Helpers
+dans `/home/yannos/lab-tools/` (srvdc.py, put.py, cli02.py, putc2.py).
 
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 

@@ -254,6 +254,28 @@ rename + promote via le MCP). Première prise de l'install ratée (recorder
 armé avant l'ouverture du VNC) : disque effacé et **redéploiement filmé
 proprement** (recorder armé après ouverture VNC).
 
+## Épisode E2 — prises tournées (09/12)
+
+Trois prises filmées sur CLI-02 (`/vm-gold/frames-e2-cli02`, 1565 frames, 1 fps) :
+
+1. **Démo identité** — `ssh -l itopsadm@aiitops.local 192.168.10.249` (clé, zéro
+   mot de passe tapé) → `id -un` = compte AD → `sudo -n id` = **uid=0(root)**.
+2. **Le serveur dans l'annuaire** — PowerShell AD (runas ItOpsAdm) :
+   `Get-ADComputer SRV-LNX01` → OS `pc-linux-gnu`, IP `.249`,
+   DN `CN=SRV-LNX01,CN=Computers,DC=aiitops,DC=local`. (ADUC/MMC s'est montré
+   récalcitrant aux clics VNC : on l'a remplacé par PowerShell, plus lisible.)
+3. **La phrase héros** — Claude Code (v2.1.339, Sonnet 5.5) piloté par le
+   MCP `windows` : rename → AD-DS → promote forêt **aiitops-demo.local** →
+   OU Lab + 10 users. L'agent a **refusé d'inventer un DSRM** non conforme et
+   a demandé un mot de passe correct (bonne pratique, joli moment).
+
+Vérifié ensuite côté DC : `aiitops-demo.local` / NetBIOS `AIITOPS-DEMO` /
+DC `SRV-DC3` / **10 users dans OU=Lab** / OUs `Domain Controllers,Lab`.
+
+Clés SSH posées pour les démos filmées : ubu1→SRV-LNX01 et CLI-02 (User02)→
+SRV-LNX01, dans `~/.ssh/authorized_keys` du compte AD. Plus aucun mot de passe
+n'est tapé à l'écran (deux fuites d'écho console ont coûté deux rotations).
+
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 
 Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran

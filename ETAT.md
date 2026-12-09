@@ -225,6 +225,20 @@ Secrets du lab déplacés en persistant : `/home/yannos/lab-secrets/`
 (lnx-local.pw, adpw.txt, user02.pw) — le /tmp d'ubu1 purge tout. Helpers
 dans `/home/yannos/lab-tools/` (srvdc.py, put.py, cli02.py, putc2.py).
 
+**Intégration sudo AD (09/12)** : le compte **local `itopsadm` a été supprimé**
+(il écrasait le nom court via nsswitch — le login AD était impossible). Le
+sudo passe par le **groupe AD** : `/etc/sudoers.d/ad-domain-admins` contient
+`%admins\ du\ domaine@aiitops.local ALL=(ALL:ALL) NOPASSWD: ALL` (nom localisé
+du groupe, espaces échappés). **Le login AD exige la forme complète**
+`itopsadm@aiitops.local` (`use_fully_qualified_names = True`, défaut realmd).
+L'unité systemd du MCP utilise `User=710801437` (uid AD numérique — le nom
+court n'est plus résoluble par systemd) + `After=sssd.service`, et
+`/home/itopsadm` est re-owned au uid AD (chown numérique). `pam-auth-update
+--enable mkhomedir` pour le home `/home/itopsadm@aiitops.local`.
+**Le mot de passe d'`ItOpsAdm` a été ROTATIONNÉ** (fuite écho écran console)
+— nouvelle valeur côté DC (`C:\temp\itopsadm.txt`) + ubu1
+(`lab-secrets/adpw.txt`) : **mettre à jour le coffre**.
+
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 
 Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran

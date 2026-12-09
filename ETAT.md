@@ -239,6 +239,21 @@ court n'est plus résoluble par systemd) + `After=sssd.service`, et
 — nouvelle valeur côté DC (`C:\temp\itopsadm.txt`) + ubu1
 (`lab-secrets/adpw.txt`) : **mettre à jour le coffre**.
 
+**Rotation mot de passe et bascule complète sur ItOpsAdm (09/12)** : le mot
+de passe a été refait côté DC en **alnum pur** — un `#` dans le pool du pool
+de génération précédent cassait l'auth NTLM (cause de l'échec initial). La
+valeur est dans `C:\temp\itopsadm.txt` (SRV-DC) + `~/lab-secrets/adpw.txt`
+(ubu1) — **coffre utilisateur à mettre à jour**. La chaine complète est
+alignée sur le compte AD : le `.env` du MCP, et **les sessions WinRM de
+CLI-02** (`cli02.py` authentifie maintenant `aiitops\itopsadm` via le
+fichier — le compte local `admin` de CLI-02 n'est plus utilisé ; sa
+désactivation est candidate pour un épisode « identité »). Premier appel
+d'outil re-testé après rotation : OK. **SRV-DC3 déployé** (conteneur `.252`
+/ guest `.253`, install.bat sans renommage ni promotion — l'épisode fait
+rename + promote via le MCP). Première prise de l'install ratée (recorder
+armé avant l'ouverture du VNC) : disque effacé et **redéploiement filmé
+proprement** (recorder armé après ouverture VNC).
+
 ## Montage du chapitre CLI-02 — 4 vidéos (28/11)
 
 Les 4 scènes sont montées et versionnées (pillarbox 1920×662 : tout l'écran

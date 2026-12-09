@@ -21,7 +21,7 @@ adresses IP — puis guide l'opérateur dans la navigation jusqu'à l'OU
 > vibe : ouvre aduc et montre les deux controleurs du domaine
 ```
 
-**Format :** 1920×1080 (16:9) · 52 s · H.264 faststart · pillarbox 1920×662
+**Format :** 1920×1080 (16:9) · 1 min 42 · H.264 faststart · pillarbox 1920×662
 **Cible :** CLI-02, Windows 11 (Dockur / QEMU-KVM, macvlan `192.168.10.247`)
 
 ## Ce que montre la vidéo

@@ -1,32 +1,110 @@
 {
-  "title": "hermes  ▸  cli-02  ▸  vibe pilote le domaine",
-  "prompt": [
-    "> vibe : ouvre aduc et montre les deux controleurs"
-  ],
-  "bullets": [
-    "vibe 3.2.1 · glm 5.3 flash · session administrateur",
-    "l agent ouvre la console et verifie l inventaire"
-  ],
-  "command": "PS> vibe > ouvre aduc, domaine controllers",
-  "result_label": "LES 2 CONTROLLEURS DEPUIS LE CLIENT",
-  "results": [
-    "vibe lance dsa.msc lui-meme",
-    "inventaire powershell : srv-dc .241 / srv-dc2 .245",
-    "domain controllers affiche dans la mmc"
-  ],
-  "prompt_rule": "none",
-  "layout": {
-    "prompt_h": 236,
-    "vm_h": 662
+  "id": "cli02-mcp",
+  "title": "Video-6 — l'agent pilote le domaine depuis le client",
+  "revision": 2,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "codec": "h264",
+    "crf": 20
   },
-  "crop": [
-    0,
-    0,
-    1920,
-    662
+  "pipeline": "production/compose_full.py",
+  "source": {
+    "frames": [
+      "/vm-gold/frames-mcp",
+      "/vm-gold/frames-mcp2"
+    ],
+    "frames_total": 604,
+    "fps_capture": 1,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)",
+    "note": "prise du 08/12 ; recomposition seule, aucune reprise"
+  },
+  "card_duration": 3.4,
+  "timeline": [
+    {
+      "order": 1,
+      "kind": "card",
+      "label": "Console d'administration",
+      "title": "L'agent lance dsa.msc",
+      "t_in": 0.0,
+      "t_out": 3.4
+    },
+    {
+      "order": 2,
+      "kind": "scene",
+      "name": "agent",
+      "frames": [
+        53,
+        92
+      ],
+      "speed": 2,
+      "dir": "/vm-gold/frames-mcp",
+      "t_in": 3.4,
+      "t_out": 23.4
+    },
+    {
+      "order": 3,
+      "kind": "card",
+      "title": "La console s'ouvre cote client",
+      "t_in": 23.4,
+      "t_out": 26.8
+    },
+    {
+      "order": 4,
+      "kind": "scene",
+      "name": "aduc",
+      "frames": [
+        105,
+        222
+      ],
+      "speed": 3,
+      "dir": "/vm-gold/frames-mcp",
+      "t_in": 26.8,
+      "t_out": 66.1
+    },
+    {
+      "order": 5,
+      "kind": "card",
+      "title": "Les deux controleurs",
+      "t_in": 66.1,
+      "t_out": 69.5
+    },
+    {
+      "order": 6,
+      "kind": "scene",
+      "name": "controleurs",
+      "frames": [
+        229,
+        324
+      ],
+      "speed": 3,
+      "dir": "/vm-gold/frames-mcp2",
+      "t_in": 69.5,
+      "t_out": 101.5
+    }
   ],
-  "footer": [
-    "hermes  ·  AI for IT & OPS",
-    "Windows 11 · client aiitops.local"
-  ]
+  "excluded": {
+    "ranges": [
+      [
+        1,
+        52
+      ],
+      [
+        93,
+        104
+      ],
+      [
+        223,
+        228
+      ],
+      [
+        325,
+        354
+      ]
+    ],
+    "reason": "demarrage de l'agent, fenetres transitoires"
+  },
+  "note": "Mistral Vibe 3.2.1 + GLM 5.3 Flash ; l'agent precise que le mode computer-use n'est pas disponible et propose la console + l'inventaire PowerShell (nuance honnete conservee)",
+  "duration_s": 101.52
 }

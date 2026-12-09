@@ -1,32 +1,38 @@
 {
-  "title": "hermes  ▸  cli-02  ▸  rsat",
-  "prompt": [
-    "> installer rsat sur le poste d administration"
-  ],
-  "bullets": [
-    "ad ds · gpmc · dns — trois capacites windows",
-    "les consoles mmc pilotent le domaine a distance"
-  ],
-  "command": "PS> add-windowscapability -online -name rsat...",
-  "result_label": "3 CAPACITES INSTALLEES",
-  "results": [
-    "ad ds · gpmc · dns : installed, sans redemarrage",
-    "aduc ouverte depuis le client (runas domaine)",
-    "domain controllers : srv-dc + srv-dc2 listes"
-  ],
-  "prompt_rule": "none",
-  "layout": {
-    "prompt_h": 236,
-    "vm_h": 662
+  "id": "cli02-rsat",
+  "title": "Video-4 — RSAT sur le poste client",
+  "revision": 2,
+  "format": {"width": 1920, "height": 1080, "fps": 25, "codec": "h264", "crf": 20},
+  "pipeline": "production/compose_full.py",
+  "source": {
+    "frames": "/vm-gold/frames-rsat",
+    "frames_total": 2150,
+    "fps_capture": 1,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)",
+    "note": "prise du 08/12, console deja maximisee et police lisible : recomposition seule, aucune reprise"
   },
-  "crop": [
-    0,
-    0,
-    1920,
-    662
+  "card_duration": 3.4,
+  "timeline": [
+    {"order": 1, "kind": "card", "label": "Outils d'administration", "title": "Installer RSAT sur le poste client",
+     "t_in": 0.0, "t_out": 3.4},
+    {"order": 2, "kind": "scene", "name": "installation", "frames": [1000, 1160], "speed": 3,
+     "t_in": 3.4, "t_out": 57.1,
+     "note": "trois Add-WindowsCapability, RestartNeeded False"},
+    {"order": 3, "kind": "card", "title": "Trois capacites Windows", "t_in": 57.1, "t_out": 60.5},
+    {"order": 4, "kind": "scene", "name": "capacites", "frames": [1165, 1235], "speed": 2,
+     "t_in": 60.5, "t_out": 96.0},
+    {"order": 5, "kind": "card", "title": "Verification", "t_in": 96.0, "t_out": 99.4},
+    {"order": 6, "kind": "scene", "name": "verification", "frames": [1240, 1300], "speed": 2,
+     "t_in": 99.4, "t_out": 129.9},
+    {"order": 7, "kind": "card", "title": "Le domaine vu du client", "t_in": 129.9, "t_out": 133.3},
+    {"order": 8, "kind": "scene", "name": "dns-du-client", "frames": [2040, 2090], "speed": 2,
+     "vf": "crop=1067:600:0:0,scale=1920:1080:flags=lanczos",
+     "t_in": 133.3, "t_out": 158.8,
+     "note": "Gestionnaire DNS : zone aiitops.local, hotes srv-dc .241 et SRV-DC2 .245 ; le recadrage exclut les runas en echec du bas de l'ecran"}
   ],
-  "footer": [
-    "hermes  ·  AI for IT & OPS",
-    "Windows 11 · client aiitops.local"
-  ]
+  "excluded": {
+    "ranges": [[1, 999], [1301, 2039], [2091, 2150]],
+    "reason": "sorties verbeuses de Get-WindowsCapability, tentatives runas en echec, fenetres transitoires"
+  },
+  "duration_s": 158.72
 }

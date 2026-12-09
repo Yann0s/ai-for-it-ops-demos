@@ -20,7 +20,7 @@ du domaine. Le poste d'administration ne touche plus le serveur.
   puis ouvrir les mmc depuis le client
 ```
 
-**Format :** 1920×1080 (16:9) · 3 min 17 · H.264 faststart · pillarbox 1920×662
+**Format :** 1920×1080 (16:9) · 2 min 39 · H.264 faststart · 25 fps — **plein cadre, cartons de consigne**
 **Cible :** CLI-02, Windows 11 (Dockur / QEMU-KVM, macvlan `192.168.10.247`)
 
 ## Ce que montre la vidéo

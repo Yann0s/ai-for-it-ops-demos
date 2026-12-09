@@ -1,32 +1,172 @@
 {
-  "title": "hermes  ▸  cli-02  ▸  gpo fond d ecran",
-  "prompt": [
-    "> imposer le fond d ecran mistral par gpo"
-  ],
-  "bullets": [
-    "gpo « fond ecran mistral » creee et liee au domaine",
-    "papier peint du bureau : \\\\\\\\srv-dc\\\\netlogon\\\\mistral-wallpaper.jpg"
-  ],
-  "command": "PS> gpupdate /force",
-  "result_label": "FOND D ECRAN APPLIQUE",
-  "results": [
-    "strategie « papier peint du bureau » : active",
-    "deconnexion user02 -> connexion aiitops administrateur",
-    "le logo mistral s affiche plein ecran"
-  ],
-  "prompt_rule": "none",
-  "layout": {
-    "prompt_h": 236,
-    "vm_h": 662
+  "id": "cli02-gpo",
+  "title": "Video-5 — GPO fond d ecran",
+  "revision": 2,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "codec": "h264",
+    "crf": 20
   },
-  "crop": [
-    0,
-    0,
-    1920,
-    662
+  "pipeline": "production/compose_full.py",
+  "source": {
+    "frames": "/vm-gold/frames-gpo",
+    "frames_total": 1622,
+    "fps_capture": 1,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)",
+    "note": "prise du 08/12 ; recomposition seule, aucune reprise"
+  },
+  "card_duration": 3.4,
+  "timeline": [
+    {
+      "order": 1,
+      "kind": "card",
+      "label": "Strategie de groupe",
+      "title": "Creer la GPO",
+      "t_in": 0.0,
+      "t_out": 3.4
+    },
+    {
+      "order": 2,
+      "kind": "scene",
+      "name": "creation",
+      "frames": [
+        40,
+        130
+      ],
+      "speed": 2,
+      "vf": "crop=1316:740:0:0,scale=1920:1080:flags=lanczos",
+      "t_in": 3.4,
+      "t_out": 48.9
+    },
+    {
+      "order": 3,
+      "kind": "card",
+      "title": "Papier peint du bureau",
+      "t_in": 48.9,
+      "t_out": 52.3
+    },
+    {
+      "order": 4,
+      "kind": "scene",
+      "name": "edition",
+      "frames": [
+        720,
+        760
+      ],
+      "speed": 2,
+      "vf": "crop=1316:740:0:0,scale=1920:1080:flags=lanczos",
+      "t_in": 52.3,
+      "t_out": 72.8
+    },
+    {
+      "order": 5,
+      "kind": "card",
+      "title": "Appliquer la strategie",
+      "t_in": 72.8,
+      "t_out": 76.2
+    },
+    {
+      "order": 6,
+      "kind": "scene",
+      "name": "gpupdate",
+      "frames": [
+        1120,
+        1200
+      ],
+      "speed": 2,
+      "vf": "crop=1316:740:0:0,scale=1920:1080:flags=lanczos",
+      "t_in": 76.2,
+      "t_out": 116.7
+    },
+    {
+      "order": 7,
+      "kind": "card",
+      "title": "Deconnexion",
+      "t_in": 116.7,
+      "t_out": 120.1
+    },
+    {
+      "order": 8,
+      "kind": "scene",
+      "name": "deconnexion",
+      "frames": [
+        1321,
+        1345
+      ],
+      "speed": 1,
+      "t_in": 120.1,
+      "t_out": 144.6
+    },
+    {
+      "order": 9,
+      "kind": "card",
+      "title": "Connexion",
+      "t_in": 144.6,
+      "t_out": 148.0
+    },
+    {
+      "order": 10,
+      "kind": "scene",
+      "name": "connexion",
+      "frames": [
+        1505,
+        1530
+      ],
+      "speed": 1,
+      "t_in": 148.0,
+      "t_out": 173.5
+    },
+    {
+      "order": 11,
+      "kind": "card",
+      "title": "Fond d'ecran applique",
+      "t_in": 173.5,
+      "t_out": 176.9
+    },
+    {
+      "order": 12,
+      "kind": "scene",
+      "name": "resultat",
+      "frames": [
+        1580,
+        1622
+      ],
+      "speed": 1,
+      "t_in": 176.9,
+      "t_out": 220.4
+    }
   ],
-  "footer": [
-    "hermes  ·  AI for IT & OPS",
-    "Windows 11 · client aiitops.local"
-  ]
+  "excluded": {
+    "ranges": [
+      [
+        1,
+        39
+      ],
+      [
+        131,
+        719
+      ],
+      [
+        761,
+        1119
+      ],
+      [
+        1201,
+        1320
+      ],
+      [
+        1346,
+        1504
+      ],
+      [
+        1531,
+        1579
+      ]
+    ],
+    "reason": "fenetres transitoires, sorties verbeuses, tentatives runas"
+  },
+  "known_limitation": "deux a trois lignes de tentatives runas restent visibles en bas des plans GPMC : les couper exigerait de rogner le bas des fenetres GPO",
+  "duration_s": 220.84
 }

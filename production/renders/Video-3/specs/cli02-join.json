@@ -1,32 +1,42 @@
 {
-  "title": "hermes  ▸  cli-02  ▸  jonction au domaine",
-  "prompt": [
-    "> joindre cli-02 au domaine aiitops.local en mode graphique"
-  ],
-  "bullets": [
-    "vibe ouvre la console sysdm.cpl et guide l operateur",
-    "identifiants du domaine pre-etapes dans un fichier local"
-  ],
-  "command": "PS> sysdm.cpl -> domaine aiitops.local",
-  "result_label": "BIENVENUE DANS LE DOMAINE",
-  "results": [
-    "« bienvenue dans le domaine aiitops.local »",
-    "redemarrage applique depuis la gui",
-    "partofdomain = true · nltest ok"
-  ],
-  "prompt_rule": "none",
-  "layout": {
-    "prompt_h": 236,
-    "vm_h": 662
+  "id": "cli02-join",
+  "title": "Video-3 — Jonction de CLI-02 au domaine",
+  "revision": 2,
+  "format": {"width": 1920, "height": 1080, "fps": 25, "codec": "h264", "crf": 20},
+  "pipeline": "production/compose_full.py",
+  "source": {
+    "frames": "/vm-gold/frames-join3",
+    "frames_total": 1001,
+    "fps_capture": 1,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)",
+    "note": "prise refaite le 09/12 apres dejouction ; police Windows Terminal 22, fenetre maximisee"
   },
-  "crop": [
-    0,
-    0,
-    1920,
-    662
+  "card_duration": 3.4,
+  "timeline": [
+    {"order": 1, "kind": "card", "label": "Jonction au domaine", "title": "L'agent ouvre la console systeme",
+     "t_in": 0.0, "t_out": 3.4},
+    {"order": 2, "kind": "scene", "name": "consigne", "frames": [300, 345], "speed": 2,
+     "t_in": 3.4, "t_out": 26.4,
+     "note": "consigne envoyee a Claude Code + reponse de l'agent qui ouvre sysdm.cpl"},
+    {"order": 3, "kind": "card", "title": "Saisie du domaine", "t_in": 26.4, "t_out": 29.8},
+    {"order": 4, "kind": "scene", "name": "saisie-domaine", "frames": [490, 540], "speed": 2,
+     "t_in": 29.8, "t_out": 55.3, "note": "radio Domaine + aiitops.local"},
+    {"order": 5, "kind": "card", "title": "Authentification", "t_in": 55.3, "t_out": 58.7},
+    {"order": 6, "kind": "scene", "name": "authentification", "frames": [570, 670], "speed": 2,
+     "t_in": 58.7, "t_out": 108.7,
+     "note": "AIITOPS\\ItOpsAdm, mot de passe colle depuis le coffre (points uniquement)"},
+    {"order": 7, "kind": "card", "title": "Bienvenue dans le domaine", "t_in": 108.7, "t_out": 112.1},
+    {"order": 8, "kind": "scene", "name": "preuve", "frames": [730, 745], "speed": 1,
+     "t_in": 112.1, "t_out": 128.1,
+     "note": "Proprietes systeme : CLI-02.aiitops.local / domaine aiitops.local"},
+    {"order": 9, "kind": "card", "title": "Redemarrage", "t_in": 128.1, "t_out": 131.5},
+    {"order": 10, "kind": "scene", "name": "reboot", "frames": [828, 880], "speed": 1,
+     "t_in": 131.5, "t_out": 184.5, "note": "terminal + redemarrage applique par l'agent"}
   ],
-  "footer": [
-    "hermes  ·  AI for IT & OPS",
-    "Windows 11 · client aiitops.local"
-  ]
+  "excluded": {
+    "ranges": [[1, 299], [346, 489], [541, 569], [671, 729], [746, 827], [881, 1001]],
+    "reason": "essais de lancement (Edge, taches planifiees), premiere prise ou l'agent a affiche le mot de passe en clair, fenetre Proprietes systeme elevee non pilotable, Store/Edge parasites"
+  },
+  "known_limitation": "les scenes d'interface (sysdm) gardent des fenetres Windows de ~400x300 px dans un cadre 1920x1080 : lisibles seulement en visionnage de bureau, pas sur mobile",
+  "duration_s": 184.96
 }

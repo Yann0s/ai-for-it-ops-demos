@@ -1,0 +1,32 @@
+{
+  "id": "e8-scene2",
+  "title": "Video-8 — l'agent interroge la PKI (Claude Code)",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames",
+    "fps_capture": 1.9,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "claude-code-pki",
+      "dir": "/tmp/e8-s2",
+      "frames": [
+        1,
+        139
+      ],
+      "speed": 2,
+      "vf": "crop=1434:660:16:16,scale=1920:-2,pad=1920:1080:0:98:black",
+      "card": {
+        "label": "SCÈNE 2",
+        "title": "Claude Code interroge la PKI",
+        "prompt": "> Interroge l'autorite de certification du lab via le serveur MCP windows : donne son nom et son type, son certificat, la liste des modeles, puis les certificats deja delivres. Ne modifie rien."
+      }
+    }
+  ],
+  "measured": {
+    "mcp_calls": 6,
+    "agent_answer_s": 27,
+    "mp4": null
+  }
+}

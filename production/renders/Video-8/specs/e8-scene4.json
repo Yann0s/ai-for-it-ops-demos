@@ -1,0 +1,31 @@
+{
+  "id": "e8-scene4",
+  "title": "Video-8 — l'agent interroge la PKI (Antigravity CLI)",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames",
+    "fps_capture": 1.9,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "agy-pki",
+      "dir": "/tmp/e8-s4",
+      "frames": [
+        40,
+        545
+      ],
+      "speed": 4,
+      "card": {
+        "label": "SCÈNE 4",
+        "title": "Antigravity CLI, même consigne",
+        "prompt": "> Via le serveur MCP windows : nom et type de l'autorite, son certificat, la liste complete des certificats deja delivres, puis les modeles."
+      }
+    }
+  ],
+  "measured": {
+    "mcp_calls": 6,
+    "agent_client": "Antigravity CLI 1.5.32, Gemini 4.1 Nano (High)",
+    "on_screen": "PEM de la CA, tableau des 3 certificats delivres (avec modele), echec des modeles explique par le double saut NTLM"
+  }
+}

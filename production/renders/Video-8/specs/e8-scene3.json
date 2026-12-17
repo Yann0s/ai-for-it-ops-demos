@@ -1,0 +1,37 @@
+{
+  "id": "e8-scene3",
+  "title": "Video-8 — l'agent interroge la PKI (Mistral Vibe)",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames",
+    "fps_capture": 1.9,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "vibe-pki",
+      "dir": "/tmp/e8-s3b",
+      "frames": [
+        1,
+        183
+      ],
+      "speed": 3,
+      "vf": "crop=1202:676:16:16,scale=1920:1080:flags=lanczos",
+      "card": {
+        "label": "SCÈNE 3",
+        "title": "Mistral Vibe, même consigne",
+        "prompt": "> Via le serveur MCP windows : nom et type de l'autorite, son certificat, puis la liste complete des certificats deja delivres. Essaie aussi les modeles ; si l'appel echoue, explique la cause en une phrase."
+      }
+    }
+  ],
+  "measured": {
+    "mcp_calls": [
+      "win_adcs_ca_info",
+      "win_get_ca_certificate",
+      "win_list_ca_templates",
+      "win_run_powershell"
+    ],
+    "on_screen": "tableau des 3 certificats delivres (ID, demandeur, nom commun) + explication de l'echec des modeles",
+    "known_limitation": "win_list_ca_templates reste impossible : double saut NTLM (les modeles sont dans AD). Le service CredSSP (:8011) est en panne."
+  }
+}

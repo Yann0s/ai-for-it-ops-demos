@@ -1,0 +1,34 @@
+{
+  "id": "e8-scene3",
+  "title": "Video-8 — l'agent interroge la PKI (Mistral Vibe)",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames",
+    "fps_capture": 1.9,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "vibe-pki",
+      "dir": "/tmp/e8-s3",
+      "frames": [
+        20,
+        520
+      ],
+      "speed": 5,
+      "vf": "crop=1202:676:16:16,scale=1920:1080:flags=lanczos",
+      "card": {
+        "label": "SCÈNE 3",
+        "title": "Mistral Vibe, même consigne",
+        "prompt": "> Interroge l'autorite de certification du lab via le serveur MCP windows : nom, type, certificat, modeles, certificats deja delivres.\n\nVibe demande l'autorisation outil par outil : c'est la regle du lab, la lecture passe par une approbation."
+      }
+    }
+  ],
+  "measured": {
+    "mcp_tools_called": [
+      "win_adcs_ca_info",
+      "win_get_ca_certificate"
+    ],
+    "known_limits": "win_list_ca_templates echoue en ERROR_NOT_AUTHENTICATED (identite du service MCP) ; la sequence s'arrete avant la derive vers l'enumeration des comptes AD."
+  }
+}

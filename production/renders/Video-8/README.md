@@ -1,7 +1,111 @@
-# Video-8 — Épisode 8.1 : les preuves PKI, à la main puis par l'agent
+# Video-8 — Épisode 8 : la PKI, à la main puis par l'agent
 
-> Statut : **en cours de tournage**. Les prises d'agents (séquences A/B/C) ne sont pas
-> encore filmées ; la scène des preuves manuelles est filmée mais pas composée.
+> Statut : **7 scènes tournées et montées.** Chapitre unique : `e8-chapitre-complet.mp4`,
+> 10 min 06, 1920×1080, 25 i/s.
+
+## BandeSon
+
+La voix off n'est pas encore enregistrée : voici le texte à lire, un bloc par scène,
+calé sur les minutages du chapitre assemblé. Débit visé ~150 mots/minute ; les
+silences indiqués sont volontaires, l'image porte le propos.
+
+### Introduction — 0:00 → 0:50
+
+> Une autorité de certification à deux niveaux, et une question : est-ce qu'un agent
+> peut vraiment l'administrer ? Sept scènes. D'abord, à la main : le certificat, sa
+> chaîne, la console de l'autorité, les conteneurs de l'annuaire. Ensuite trois agents —
+> Claude Code, Mistral Vibe, Antigravity — avec exactement la même consigne. Ils passent
+> par le serveur MCP `windows`. Et l'un des appels casse : la liste des modèles de
+> certificats. Pas un problème de droits : le MCP exécute à distance en NTLM, et les
+> modèles vivent dans Active Directory. Le saut d'identité s'arrête là.
+>
+> Trois scènes plus tard, le même appel passe — en CredSSP. À partir de ce moment, les
+> agents font le travail pour de vrai : fabriquer des modèles en version de schéma 4,
+> les publier, dépublier tout ce qui ne l'est pas. Aucune de ces opérations ne demande
+> un clic dans une console.
+
+### Scène 1 — les preuves, à la main (0:06 → 2:44)
+
+> Commençons par ce qu'on va demander à l'agent, mais fait à la main. Un certificat
+> serveur, émis par AIITOPS-Issuing-CA. La chaîne remonte sur trois niveaux : la feuille,
+> l'autorité intermédiaire, la racine — et la racine est hors ligne, c'est le principe.
+> Les extensions disent à quoi sert ce certificat : usage, points de distribution, accès
+> aux informations d'autorité. `certutil -urlfetch` vérifie que le poste sait rejoindre
+> chaque maillon.
+>
+> Ensuite la console de l'autorité, sur le contrôleur de domaine : les modèles publiés,
+> avec leur version de schéma, et les certificats déjà délivrés — trois demandes, deux
+> contrôleurs, un test. Retenez cette colonne, « version de schéma » : elle va revenir.
+>
+> Et l'annuaire, dans la partition Configuration, là où la PKI range ses objets : AIA,
+> CDP, autorités, NTAuthCertificates. Tout ce qu'un agent devra lire est ici — et rien
+> n'a été fait pour être lu par un agent.
+
+### Scène 2 — Claude Code (2:47 → 3:59)
+
+> Claude Code, sur le poste client, en session du domaine. Le serveur MCP est déclaré
+> sur le port 8010, transport NTLM. La consigne tient en une phrase : interroge
+> l'autorité — nom, type, certificat, liste des délivrés — et essaie aussi les modèles.
+>
+> Six appels. La réponse arrive sous forme de tableau : trois certificats, demandeur,
+> nom commun, date d'expiration. Avec deux remarques que personne n'a demandées :
+> l'expiration alignée sur celle de l'intermédiaire, et les demandes une à trois absentes
+> de la liste.
+>
+> Et sur les modèles : erreur d'authentification. Il le dit, il ne le masque pas.
+
+### Scène 3 — Mistral Vibe (4:02 → 5:06)
+
+> Mistral Vibe, même consigne, autre modèle. Sa particularité : il demande l'autorisation
+> outil par outil. C'est la règle du lab — la lecture passe par une approbation, et on la
+> voit à l'écran.
+>
+> Les certificats délivrés sortent en tableau. Et sur les modèles, il prend une phrase
+> pour expliquer la cause : l'opération demande une authentification auprès de l'autorité
+> que la session n'a pas pu établir, les modèles étant stockés dans l'annuaire.
+
+### Scène 4 — Antigravity (5:09 → 7:19)
+
+> Antigravity, en plein écran. Mêmes données, mais il va plus loin : son tableau inclut le
+> modèle de chaque certificat, et il reconstitue les demandes une à trois — les
+> certificats de la chaîne, et une demande refusée.
+>
+> Sur les modèles, il nomme ce que les autres avaient seulement constaté : le double saut
+> NTLM. La session distante ne peut pas déléguer l'identité vers le contrôleur de domaine,
+> donc la lecture d'Active Directory est rejetée.
+>
+> C'est exactement le diagnostic qu'on avait posé à la main. L'agent est arrivé au même
+> endroit par le raisonnement.
+
+### Scène 5 — le même appel, en CredSSP (7:22 → 7:46)
+
+> Alors on répare. Côté autorité, CredSSP est autorisé. Côté service, un second serveur
+> MCP écoute sur 8011 et délègue l'identité.
+>
+> Même agent, même consigne, même outil. Cette fois la liste arrive : douze modèles, en
+> tableau. Un seul est personnalisé — les onze autres sont ceux de Windows.
+
+### Scène 6 — fabriquer les modèles V4 (7:49 → 8:59)
+
+> Deuxième acte : fabriquer. Antigravity duplique quatre modèles — serveur web, ordinateur,
+> utilisateur, contrôleur de domaine — en version de schéma 4, avec le préfixe AiItOps_.
+>
+> Il écrit le script, crée les objets dans l'annuaire, donne à chacun un identifiant
+> unique, publie les quatre sur l'autorité. Puis il relit la base et compte : cinq modèles
+> en version 4, dont celui qui existait déjà. Le reste est en version 1 ou 2.
+
+### Scène 7 — durcir (9:02 → 10:00)
+
+> Troisième acte : durcir. Vibe reprend la liste et dépublie tout ce qui n'est pas en
+> version 4 — onze modèles, un par un, en nommant chacun.
+>
+> Vérification à la fin : il ne reste que les cinq AiItOps_. Et une précision qu'il donne
+> de lui-même : aucun objet n'a été supprimé de l'annuaire, seule la publication sur
+> l'autorité a changé. C'est réversible.
+
+### Conclusion — 10:00 → 10:06
+
+> Sept scènes. La même PKI, décrite, fabriquée, durcie. À la main, puis par les agents.
 
 ## Ce que montre le chapitre
 
@@ -9,12 +113,9 @@ Le même parcours PKI, deux fois : d'abord à la souris dans les consoles Window
 (console de l'autorité, conteneurs de l'annuaire), ensuite **par l'agent** — Claude
 Code, Mistral Vibe, Antigravity — qui interroge `windows-mcp` en langage naturel.
 
-| Scène | Contenu | Prise |
-|---|---|---|
-| `e8-scene1` | Preuves manuelles : certificat feuille, chaîne à trois niveaux, `certutil -urlfetch`, console `certsrv` du DC, conteneurs PKI dans l'annuaire | faite (frames 1920×1080) |
-| `e8-scene2` | Claude Code (CLI-02) interroge la PKI via le MCP | à tourner |
-| `e8-scene3` | Mistral Vibe, même demande | à tourner |
-| `e8-scene4` | Antigravity (Mac), même parcours en GUI | à tourner |
+Puis un troisième temps, qui n'était pas prévu au tournage : une fois la délégation
+d'identité réparée, les agents **modifient** réellement la PKI — ils fabriquent des
+modèles en version de schéma 4 et dépublient les anciens.
 
 ## Ce que le MCP expose réellement (vérifié le 16/12)
 
@@ -68,7 +169,11 @@ de la CA) : c'est elle qui porte la démonstration dans les prises NTLM.
 Le transport NTLM et le transport CredSSP coexistent : **deux serveurs MCP, deux récits** —
 « ce qui échoue proprement » et « ce que la délégation débloque ». Matière de l'épisode dédié.
 
-## Contenu
+## Fichiers livrés
+
+`e8-chapitre-complet.mp4` — **10 min 06**, 19 Mo : carton de titre, les 7 scènes dans
+l'ordre chronologique, un carton de transition entre chacune, carton de fin. Construit par
+`production/build_chapitre8.py`.
 
 | Fichier | Durée | Agent / client | Ce qu'on y voit |
 |---|---|---|---|
@@ -92,4 +197,5 @@ console (autorité, annuaire) sont accélérées 2×, ce sont des manipulations 
 Les cartons de chapitre portent le même code visuel que les autres scènes.
 
 - `specs/` — une spec par scène (timeline exacte, crop, vitesse, carton)
+- `e8-chapitre-complet.mp4` — l'assemblage des 7 scènes (transitions comprises)
 - `README.md` — cette description

@@ -72,6 +72,7 @@ Le transport NTLM et le transport CredSSP coexistent : **deux serveurs MCP, deux
 
 | Fichier | Durée | Agent / client | Ce qu'on y voit |
 |---|---|---|---|
+| `e8-scene1-preuves-manuelles.mp4` | 2 min 38 | **aucun agent** | certificat + chaîne + urlfetch, console `certsrv` du DC (modèles, délivrés), conteneurs `Public Key Services` dans l'annuaire |
 | `e8-scene2-claude-code.mp4` | 1 min 13 | Claude Code 2.1.351 | 6 appels MCP, tableau des 3 certificats délivrés, deux remarques de l'agent |
 | `e8-scene3-vibe.mp4` | 1 min 04 | Mistral Vibe 3.2.4 (GLM 5.3 Flash) | approbation outil par outil, tableau des délivrés, échec des modèles expliqué |
 | `e8-scene4-antigravity.mp4` | 2 min 10 | Antigravity CLI 1.5.32 (Gemini 4.1 Nano) | 6 appels, délivrés **avec le modèle**, reconstitution des IDs 1-3, double saut nommé |
@@ -84,6 +85,11 @@ Chaîne vérifiée après tournage (appel MCP direct, hors agent) : la CA ne pub
 `AiItOps_SrvWeb` — les cinq en `msPKI-Template-Schema-Version = 4`.
 
 Les durées sont mesurées à `ffprobe`, pas estimées.
+
+La scène 1 est reconstruite par `production/build_scene1.py` à partir des rushes
+1920×1080 de `ai-for-it-ops-docs/production/episode-08/rushes/` : les deux séquences
+console (autorité, annuaire) sont accélérées 2×, ce sont des manipulations d'interface.
+Les cartons de chapitre portent le même code visuel que les autres scènes.
 
 - `specs/` — une spec par scène (timeline exacte, crop, vitesse, carton)
 - `README.md` — cette description

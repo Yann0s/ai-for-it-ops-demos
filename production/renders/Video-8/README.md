@@ -36,20 +36,37 @@ Pipeline du dépôt : capture VNC (`production/vm_capture.py`), composition plei
 (`production/compose_full.py`), cartons de consigne. Aucun recadrage : la capture
 1920×1080 est utilisée telle quelle.
 
-## Limite assumée : pas de liste des modèles
+## Limite et sa réparation : double saut NTLM → CredSSP
 
-`win_list_ca_templates` échoue pour **tous** les clients, quel que soit le compte :
-`certutil -CATemplates` renvoie `0x800704dc (ERROR_NOT_AUTHENTICATED)`. L'identité du service
-est vérifiée (`aiitops\administrateur` sur `SRV-PKI-ICA`) : le blocage n'est pas un droit mais
-le **double saut NTLM** — la commande s'exécute sur l'ICA, qui ne peut pas s'authentifier
-auprès d'AD depuis là, et c'est dans AD que vivent les modèles.
+Sur le transport **NTLM** (`:8010`), `win_list_ca_templates` échoue pour **tous** les clients,
+quel que soit le compte : `certutil -CATemplates` renvoie `0x800704dc (ERROR_NOT_AUTHENTICATED)`.
+L'identité du service est vérifiée (`aiitops\administrateur` sur `SRV-PKI-ICA`) : le blocage n'est
+pas un droit mais le **double saut NTLM** — la commande s'exécute sur l'ICA, qui ne peut pas
+s'authentifier auprès d'AD depuis là, et c'est dans AD que vivent les modèles.
 
 La liste des certificats délivrés, elle, reste disponible (`certutil -view` sur la base locale
-de la CA) : c'est elle qui porte la démonstration.
+de la CA) : c'est elle qui porte la démonstration dans les prises NTLM.
 
-**À faire (épisode dédié à la délégation)** : réparer le service CredSSP `:8011` sur
-`srv-lnx01` (`Enable-WSManCredSSP -Role Server` côté ICA, transport `credssp` +
-`requests-credssp` côté service). Décision du 17/12 : garder les prises actuelles en attendant.
+**Réparation CredSSP (`:8011`) — faite le 18/12, vérifiée :**
+
+1. `Enable-WSManCredSSP -Role Server` + `Set-Item WSMan:\localhost\Service\Auth\CredSSP $true`
+   sur l'ICA (`win_run_powershell` via le transport NTLM existant).
+2. Le listener HTTPS (`:5986`) était **configuré mais mort** : le certificat référencé par le
+   listener avait disparu de `Cert:\LocalMachine\My` (aucun certificat machine du tout), donc
+   la liaison `http.sys` ne s'installait jamais — `curl https://...:5986` resetait la connexion.
+   Recréé : `New-SelfSignedCertificate -DnsName 'SRV-PKI-ICA.aiitops.local'` (thumbprint
+   `DFD04AA19D4279E6A20FBBA0F3D1E3845D1AB405`), puis listener via **`New-WSManInstance`**
+   (le `winrm create` de la doc Microsoft dit « créé » mais n'installe rien si le certificat
+   est absent — le piège du jour). Vérifié : `netsh http show sslcert` liste la liaison
+   `0.0.0.0:5986` avec le hash du certificat.
+3. `requests-credssp` installé dans le venv du service MCP sur `srv-lnx01` (via
+   `python3 -m pip install --target`, le venv n'a ni pip ni uv).
+4. Résultat mesuré : `win_system_info`, `win_adcs_ca_info` et **`win_list_ca_templates`**
+   répondent tous via `:8011` — la liste des 11 modèles apparaît. NTLM `:8010` reste intact
+   (même échec documenté des modèles), donc les prises tournées ce jour restent valides.
+
+Le transport NTLM et le transport CredSSP coexistent : **deux serveurs MCP, deux récits** —
+« ce qui échoue proprement » et « ce que la délégation débloque ». Matière de l'épisode dédié.
 
 ## Contenu
 

@@ -1,0 +1,32 @@
+{
+  "id": "e8-scene6",
+  "title": "Video-8 — AGY via CredSSP active les modèles V4",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames-s6",
+    "fps_capture": 1.0,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "agy-v4",
+      "dir": "/tmp/e8-s6",
+      "frames": [
+        1,
+        114
+      ],
+      "speed": 2,
+      "vf": "scale=1920:1080:flags=lanczos",
+      "card": {
+        "label": "SCÈNE 6",
+        "title": "Antigravity, toujours via CredSSP",
+        "prompt": "> Active les modeles V4 sur l'autorite. Duplique WebServer en AiItOps_WebServer.\n\nAntigravity cree le modele, ajoute le prefixe AiItOps_, et liste avec la version de schema."
+      }
+    }
+  ],
+  "measured": {
+    "agent_client": "Antigravity CLI (Gemini)",
+    "transport": "CredSSP (:8011)",
+    "on_screen": "AGY configure MCP :8011, active modeles V4, cree AiItOps_WebServer"
+  }
+}

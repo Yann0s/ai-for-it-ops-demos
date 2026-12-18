@@ -1,0 +1,32 @@
+{
+  "id": "e8-scene7",
+  "title": "Video-8 — Vibe via CredSSP désactive les modèles non-V4",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames-s7",
+    "fps_capture": 1.0,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "vibe-hardening",
+      "dir": "/tmp/e8-s7",
+      "frames": [
+        1,
+        114
+      ],
+      "speed": 2,
+      "vf": "scale=1920:1080:flags=lanczos",
+      "card": {
+        "label": "SCÈNE 7",
+        "title": "Mistral Vibe, le durcissement",
+        "prompt": "> Desactive tous les modeles qui ne sont pas en Schema V4. Garde uniquement WebServer et AiItOps_*.\n\nMesure de durcissement : les anciens modeles V1/V2/V3 n'exposent plus de surface d'inscription."
+      }
+    }
+  ],
+  "measured": {
+    "agent_client": "Mistral Vibe (GLM 5.3 Flash)",
+    "transport": "CredSSP (:8011)",
+    "on_screen": "Vibe configure MCP :8011, desactive modeles legacy, liste modeles restants V4"
+  }
+}

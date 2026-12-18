@@ -1,0 +1,33 @@
+{
+  "id": "e8-scene5",
+  "title": "Video-8 — Claude Code via CredSSP liste les modèles",
+  "card_duration": 3.2,
+  "source": {
+    "frames": "/tmp/cli02frames",
+    "fps_capture": 1.0,
+    "host": "CLI-02 (192.168.10.246, VNC :5900)"
+  },
+  "segments": [
+    {
+      "name": "claude-credssp",
+      "dir": "/tmp/e8-s5",
+      "frames": [
+        1,
+        86
+      ],
+      "speed": 2,
+      "vf": "scale=1920:1080:flags=lanczos",
+      "card": {
+        "label": "SCÈNE 5",
+        "title": "Claude Code, mais via CredSSP",
+        "prompt": "> Via le serveur MCP windows, liste les modeles de certificats de l'autorite AIITOPS-Issuing-CA.\n\nLe transport change : CredSSP delegue l'identite, la lecture AD passe, la liste des modeles apparait."
+      }
+    }
+  ],
+  "measured": {
+    "mcp_calls": "win_list_ca_templates via :8011",
+    "transport": "CredSSP (:8011)",
+    "on_screen": "Claude Code configure windows -> http://192.168.10.249:8011/mcp, liste les modeles",
+    "expected": "11+ modeles listes via CredSSP (vs ERROR_NOT_AUTHENTICATED en NTLM)"
+  }
+}

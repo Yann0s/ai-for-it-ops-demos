@@ -1,32 +1,32 @@
 {
   "id": "e8-scene6",
-  "title": "Video-8 — AGY via CredSSP active les modèles V4",
-  "card_duration": 3.2,
+  "title": "Video-8 — AGY duplique les modèles en V4 (AiItOps_)",
+  "card_duration": 3.0,
   "source": {
-    "frames": "/tmp/cli02frames-s6",
-    "fps_capture": 1.0,
+    "frames": "/tmp/frames-s6",
+    "fps_capture": 2.0,
     "host": "CLI-02 (192.168.10.246, VNC :5900)"
   },
   "segments": [
     {
       "name": "agy-v4",
-      "dir": "/tmp/e8-s6",
+      "dir": "/tmp/seq-s6",
       "frames": [
         1,
-        114
+        201
       ],
-      "speed": 2,
+      "speed": 3,
       "vf": "scale=1920:1080:flags=lanczos",
       "card": {
         "label": "SCÈNE 6",
-        "title": "Antigravity, toujours via CredSSP",
-        "prompt": "> Active les modeles V4 sur l'autorite. Duplique WebServer en AiItOps_WebServer.\n\nAntigravity cree le modele, ajoute le prefixe AiItOps_, et liste avec la version de schema."
+        "title": "Antigravity duplique en V4",
+        "prompt": "> Duplique WebServer, Machine, User et DomainController en AiItOps_* en schema 4, publie-les sur l'autorite, puis verifie.\n\nL'agent ecrit le script ADSI, cree les 4 objets, publie sur la CA et relit la base."
       }
     }
   ],
   "measured": {
-    "agent_client": "Antigravity CLI (Gemini)",
+    "agent": "Antigravity CLI 1.6.0 (Gemini 4.1 Nano, High)",
     "transport": "CredSSP (:8011)",
-    "on_screen": "AGY configure MCP :8011, active modeles V4, cree AiItOps_WebServer"
+    "result": "4 modeles crees en V4 (AiItOps_WebServer, _Machine, _User, _DomainController), publies, verifies par certutil : 5 modeles V4 au total avec AiItOps_SrvWeb"
   }
 }

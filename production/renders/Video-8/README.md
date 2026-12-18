@@ -75,9 +75,13 @@ Le transport NTLM et le transport CredSSP coexistent : **deux serveurs MCP, deux
 | `e8-scene2-claude-code.mp4` | 1 min 13 | Claude Code 2.1.351 | 6 appels MCP, tableau des 3 certificats délivrés, deux remarques de l'agent |
 | `e8-scene3-vibe.mp4` | 1 min 04 | Mistral Vibe 3.2.4 (GLM 5.3 Flash) | approbation outil par outil, tableau des délivrés, échec des modèles expliqué |
 | `e8-scene4-antigravity.mp4` | 2 min 10 | Antigravity CLI 1.5.32 (Gemini 4.1 Nano) | 6 appels, délivrés **avec le modèle**, reconstitution des IDs 1-3, double saut nommé |
-| `e8-scene5-claude-credssp.mp4` | 46 s | Claude Code via :8011 | config MCP CredSSP, liste des modèles — double saut résolu |
-| `e8-scene6-agy-v4.mp4` | 1 min 00 | Antigravity via :8011 | activation modèles V4, duplication en préfixe AiItOps_ |
-| `e8-scene7-vibe-hardening.mp4` | 1 min 00 | Mistral Vibe via :8011 | désactivation modèles non-V4, durcissement PKI, liste finale |
+| `e8-scene5-claude-credssp.mp4` | 23 s | Claude Code 2.1.352 via :8011 | 12 modèles en tableau, remarque sur « inscription automatique » |
+| `e8-scene6-agy-v4.mp4` | 1 min 10 | Antigravity 1.6.0 via :8011 | crée 4 modèles `AiItOps_*` en V4 (ADSI), les publie, vérifie |
+| `e8-scene7-vibe-hardening.mp4` | 58 s | Mistral Vibe 3.2.6 via :8011 | dépublie les 11 modèles V1/V2, prouve qu'il reste 5 V4 |
+
+Chaîne vérifiée après tournage (appel MCP direct, hors agent) : la CA ne publie plus que
+`AiItOps_WebServer`, `AiItOps_Machine`, `AiItOps_User`, `AiItOps_DomainController` et
+`AiItOps_SrvWeb` — les cinq en `msPKI-Template-Schema-Version = 4`.
 
 Les durées sont mesurées à `ffprobe`, pas estimées.
 

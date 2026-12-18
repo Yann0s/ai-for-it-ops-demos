@@ -82,7 +82,7 @@ carte_video("Épisode 8", "La PKI, à la main puis par l'agent\nAutorité à deu
             f"{TMP}/p00.mp4", taille=84)
 pieces.append(f"{TMP}/p00.mp4")
 
-plan = []
+plan = [("titre", "Episode 8 — carton de titre", 6.0)]
 for i, (fichier, titre, sous) in enumerate(SCENES, start=1):
     src = os.path.join(BASE, fichier)
     if not os.path.exists(src):

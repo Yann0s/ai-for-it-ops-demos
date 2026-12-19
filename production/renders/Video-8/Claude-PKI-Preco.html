@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code — Préconisations PKI AD-CS (durcissement, ESC, post-quantique)</title>
+<style>
+:root { color-scheme: dark; }
+body { background:#101214; color:#EBEEF2; font-family:'Segoe UI',system-ui,sans-serif;
+       max-width:960px; margin:2rem auto; padding:0 1.5rem; line-height:1.65; }
+h1 { color:#FF8A00; border-bottom:3px solid #FF8A00; padding-bottom:.4rem; font-size:1.6rem; }
+h2,h3,h4,h5 { color:#fff; margin-top:1.6rem; }
+h2 { border-bottom:1px solid #2a2f36; padding-bottom:.25rem; }
+a { color:#FF8A00; }
+code { background:#1b1e23; border:1px solid #2a2f36; border-radius:4px; padding:.1rem .35rem;
+       font-size:.92em; color:#ffd9ad; }
+table { border-collapse:collapse; margin:1rem 0; font-size:.95em; }
+th,td { border:1px solid #2a2f36; padding:.5rem .8rem; text-align:left; }
+th { background:#1b1e23; color:#FF8A00; }
+tr:nth-child(even) { background:#14161a; }
+.meta { background:#1b1e23; border-left:4px solid #FF8A00; border-radius:6px;
+        padding:1rem 1.2rem; margin:1.2rem 0; font-size:.92em; color:#969EAA; }
+.meta b { color:#EBEEF2; }
+.prompt { background:#17191d; border:1px dashed #3a4049; border-radius:6px;
+          padding:1rem 1.2rem; margin:1rem 0; font-size:.92em; color:#c7cdd6; }
+.prompt::before { content:"Prompt envoyé : "; color:#FF8A00; font-weight:600; }
+blockquote { border-left:3px solid #FF8A00; margin:1rem 0; padding:.3rem 1rem; color:#c7cdd6;
+             background:#14161a; }
+hr { border:none; border-top:1px solid #2a2f36; margin:2rem 0; }
+footer { color:#969EAA; font-size:.85em; margin-top:2.5rem; border-top:1px solid #2a2f36;
+         padding-top:.8rem; }
+</style>
+</head>
+<body>
+<h1>Claude Code 2.1.352 — Préconisations PKI AD-CS</h1>
+
+<div class="meta">
+<b>Artefact</b> : Claude-PKI-Preco.html &nbsp;·&nbsp; <b>Machine</b> : CLI-02 (192.168.10.247),
+session console, profil <code>user02.AIITOPS</code> &nbsp;·&nbsp; <b>Exécution</b> : 19/12/2026,
+non-interactif (tâche planifiée dans la session console), ~5 min (mode -p, outil WebSearch autorisé).<br>
+Généré dans le cadre de l'épisode 8 « la PKI, à la main puis par l'agent » —
+laboratoire <b>AI for IT &amp; OPS</b>.
+</div>
+
+<div class="prompt">PARTIE 1 : fais une recherche Web sur les best practices concernant la PKI AD CS (Active Directory Certificate Services), comprenant le durcissement de l&#x27;autorité et des modèles de certificats, et la résistance aux attaques ESC (ESC1 à ESC16) ; cite tes sources. PARTIE 2 : propose une méthode d&#x27;évolution de l&#x27;infra PKI AD-CS pour lutter contre les risques post-quantique (algorithmes NIST ML-KEM et ML-DSA, migration hybride, étapes concrètes sur une autorité Windows Server). Précision : c&#x27;est une étude documentaire, n&#x27;utilise pas les outils MCP du lab, réponds directement en texte.</div>
+
+<h2>PKI AD CS : durcissement et évolution post-quantique</h2>
+<p><strong>Fiabilité des sources.</strong> J'ai lu directement les pages Microsoft Learn sur ML-DSA. Pour le reste, je n'ai vu que des résumés de recherche, car l'ouverture des pages a été refusée par les permissions. Les points marqués † viennent de mes connaissances, sans source vérifiée ici. Aucune commande n'a été exécutée.</p>
+<hr>
+<h3>PARTIE 1 : Bonnes pratiques AD CS et résistance aux ESC</h3>
+<h4>1.1 Durcissement de l'autorité</h4>
+<table><thead><tr><th>Domaine</th><th>Recommandation</th></tr></thead><tbody><tr><td><strong>Hiérarchie</strong></td><td>Racine autonome hors domaine et hors ligne, avec une ou plusieurs sous-autorités d'entreprise émettrices (<a href="https://learn.microsoft.com/windows-server/identity/ad-cs/pki-design-considerations">Microsoft, conception PKI</a>)</td></tr><tr><td><strong>Clés</strong></td><td>HSM, en priorité pour la racine (<a href="https://technet.microsoft.com/en-us/library/dn786440.aspx">Securing PKI, annexe F</a>)</td></tr><tr><td><strong>Administration</strong></td><td>Traiter la CA en Tier 0, comme un DC, et l'administrer depuis des postes dédiés (<a href="https://technet.microsoft.com/en-us/library/dn786426.aspx">Securing PKI, contrôles techniques</a>)</td></tr><tr><td><strong>Rôles</strong></td><td>Les attribuer à des groupes. Les administrateurs de CA et gestionnaires de certificats ne doivent pas être administrateurs locaux (<a href="https://learn.microsoft.com/en-us/archive/technet-wiki/10942.ad-cs-security-guidance">AD CS Security Guidance</a>)</td></tr><tr><td><strong>Surface</strong></td><td>Supprimer l'enrôlement Web et CES s'ils sont inutiles. Sinon, HTTPS et EPA obligatoires, NTLM désactivé (<a href="https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates">Defender for Identity</a>)</td></tr><tr><td><strong>Continuité</strong> †</td><td>Sauvegarder base, clé et registre, surveiller l'expiration des CRL et tester la restauration</td></tr></tbody></table>
+<h4>1.2 Durcissement des modèles</h4>
+<ol><li><strong>Dépublier les modèles inutilisés</strong> : c'est la mesure la moins coûteuse (<a href="https://nhimg.org/adcs-esc-attack-catalogue-guide">NHIMG</a>).</li></ol>
+<ol><li><strong>Construire le sujet depuis AD.</strong> Si « Fourni dans la demande » est indispensable, exiger l'approbation d'un gestionnaire et un groupe d'enrôlement restreint.</li></ol>
+<ol><li><strong>Limiter les EKU</strong> : pas de « Any Purpose » ni d'EKU vide. †</li></ol>
+<ol><li><strong>Restreindre les ACL</strong> : pas d'Enroll pour <em>Domain Users</em> ou <em>Authenticated Users</em> sur un modèle sensible, et aucun droit d'écriture hors Tier 0. †</li></ol>
+<ol><li><strong>Remplacer les modèles de schéma V1</strong> par des copies V2 ou plus. †</li></ol>
+<ol><li><strong>Réduire la durée de vie</strong> et rendre les clés non exportables. †</li></ol>
+<h4>1.3 Matrice ESC1 à ESC16</h4>
+<p>Définitions et parades sont recoupées avec <a href="https://docs.specterops.io/ghostpack-docs/Certify.wik-mdx/4-escalation-techniques">SpecterOps</a>, <a href="https://encryptionconsulting.com/ad-cs-template-hardening">Encryption Consulting</a> et <a href="https://nhimg.org/adcs-esc-attack-catalogue-guide">NHIMG</a>, puis complétées par mes connaissances †.</p>
+<table><thead><tr><th>ESC</th><th>Faiblesse</th><th>Parade principale</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Sujet fourni par le demandeur + EKU d'authentification</td><td>Sujet issu d'AD, approbation, droits restreints</td></tr><tr><td><strong>2</strong></td><td>EKU « Any Purpose » ou absent</td><td>EKU explicites et minimaux</td></tr><tr><td><strong>3</strong></td><td>Abus d'agent d'enrôlement</td><td>Restreindre les agents sur la CA et les droits sur le modèle</td></tr><tr><td><strong>4</strong></td><td>ACL du modèle modifiables</td><td>Retirer WriteDACL, WriteOwner et GenericAll</td></tr><tr><td><strong>5</strong></td><td>ACL faibles sur les objets PKI (conteneurs AD, compte de la CA)</td><td>Audit des ACL, Tier 0</td></tr><tr><td><strong>6</strong></td><td><code>EDITF_ATTRIBUTESUBJECTALTNAME2</code> actif sur la CA</td><td>Retirer le drapeau</td></tr><tr><td><strong>7</strong></td><td>Droits ManageCA ou ManageCertificates excessifs</td><td>Séparation des rôles, revue des ACL de la CA</td></tr><tr><td><strong>8</strong></td><td>Relais NTLM vers l'enrôlement HTTP</td><td>Supprimer le rôle, ou HTTPS + EPA sans NTLM</td></tr><tr><td><strong>9</strong></td><td>Modèle sans extension SID (<code>NO_SECURITY_EXTENSION</code>)</td><td>Retirer le drapeau, mappage fort</td></tr><tr><td><strong>10</strong></td><td>Mappage faible côté DC (Kerberos ou Schannel)</td><td>Mappage fort, retrait du mappage UPN Schannel</td></tr><tr><td><strong>11</strong></td><td>Relais NTLM vers l'interface RPC</td><td><code>IF_ENFORCEENCRYPTICERTREQUEST</code></td></tr><tr><td><strong>12</strong></td><td>Accès à la CA exposant la clé d'un YubiHSM</td><td>Corriger le HSM, interdire l'accès shell à la CA</td></tr><tr><td><strong>13</strong></td><td>Politique d'émission liée à un groupe AD</td><td>Inventorier les liens OID-groupe, restreindre l'enrôlement</td></tr><tr><td><strong>14</strong></td><td><code>altSecurityIdentities</code> faible ou modifiable</td><td>Mappages forts, protection en écriture de l'attribut</td></tr><tr><td><strong>15</strong></td><td>Injection d'Application Policies, modèles V1 (CVE-2024-49019)</td><td>Correctif, retrait des V1, droits restreints</td></tr><tr><td><strong>16</strong></td><td>Extension SID désactivée pour toute la CA</td><td>Nettoyer <code>DisableExtensionList</code></td></tr></tbody></table>
+<ul><li><strong>ESC16 échappe à un audit des modèles</strong> : le réglage se trouve dans le registre de la CA (<a href="https://netwrix.com/en/resources/blog/esc9-esc16-same-flaw-different/">Netwrix</a>).</li></ul>
+<ul><li><strong>Le catalogue évolue</strong> : le <a href="https://github.com/ly4k/Certipy/wiki">wiki Certipy</a> va désormais jusqu'à ESC17.</li></ul>
+<h4>1.4 Contrôles sur la CA †</h4>
+<p>```powershell</p>
+<h2>Lecture</h2>
+<p>certutil -getreg policy\EditFlags              # ESC6</p>
+<p>certutil -getreg CA\InterfaceFlags             # ESC11</p>
+<p>certutil -getreg policy\DisableExtensionList   # ESC16 : 1.3.6.1.4.1.311.25.2 doit être absent</p>
+<h2>Correction, après test d'impact</h2>
+<p>certutil -setreg policy\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2</p>
+<p>certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST</p>
+<p>certutil -setreg CA\AuditFilter 127</p>
+<p>Restart-Service certsvc</p>
+<p>```</p>
+<h4>1.5 Mappage fort et détection</h4>
+<ul><li><strong>KB5014754</strong> : le mode compatibilité a pris fin avec les mises à jour de septembre 2025 (<a href="https://support.microsoft.com/help/5014754">Microsoft</a>). La clé <code>StrongCertificateBindingEnforcement</code> n'est ensuite plus prise en compte (<a href="https://techcommunity.microsoft.com/blog/askds/-/4451386">AskDS</a>). Vérifiez que <strong>tous</strong> les DC sont à jour.</li></ul>
+<ul><li><strong>Limite</strong> : le mappage fort freine surtout ESC6, 9, 10, 14 et 16. Il ne corrige pas à lui seul ESC1, car un attaquant peut aussi fournir le SID. †</li></ul>
+<ul><li><strong>Journaux</strong> † : événements 4886 et 4887 (demande, émission), 4899 et 4900 (modèle modifié) sur la CA ; 39 et 41 (mappage faible) sur les DC.</li></ul>
+<ul><li><strong>Outils</strong> : capteur Defender for Identity sur la CA. Certipy, Certify ou BloodHound pour un audit autorisé et récurrent.</li></ul>
+<p><strong>Ordre de traitement conseillé :</strong> ESC1, 6, 8, 11, 15 et 16, puis les ACL (4, 5, 7), puis 2, 3, 9, 10, 13 et 14. ESC12 ne compte qu'avec un YubiHSM.</p>
+<hr>
+<h3>PARTIE 2 : Évolution post-quantique</h3>
+<h4>2.1 Deux risques, deux algorithmes</h4>
+<table><thead><tr><th>Algorithme</th><th>Rôle</th><th>Risque traité</th><th>Place dans la PKI</th></tr></thead><tbody><tr><td><strong>ML-KEM</strong> (FIPS 203)</td><td>Établissement de clé</td><td>« Capturer maintenant, déchiffrer plus tard » : <strong>déjà actuel</strong></td><td>Surtout TLS, VPN et S/MIME, pas la signature de la CA</td></tr><tr><td><strong>ML-DSA</strong> (FIPS 204)</td><td>Signature</td><td>Falsification de certificats, <strong>future</strong></td><td>CA, certificats, CRL, OCSP</td></tr></tbody></table>
+<p><strong>Conséquence :</strong> traiter d'abord l'échange de clés TLS, qui ne demande pas de changer les certificats. La migration de la CA se prépare en parallèle, car elle est plus longue.</p>
+<h4>2.2 Calendrier de référence</h4>
+<ul><li><strong>NIST</strong> : RSA et ECDSA dépréciés après 2030 et interdits dans ses standards après 2035, avec des échéances plus courtes pour certains systèmes fédéraux (<a href="https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf">NIST IR 8547</a>).</li></ul>
+<ul><li><strong>ANSSI</strong> : migration des systèmes sensibles visée d'ici fin 2030, et exigences de qualification dès 2027 pour les produits les plus critiques (<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030">Le Monde Informatique</a>). L'agence encourage l'<strong>hybridation</strong> (<a href="https://cyber.gouv.fr/enjeux-technologiques/cryptographie-post-quantique/">ANSSI</a>).</li></ul>
+<h4>2.3 Ce qu'AD CS permet aujourd'hui</h4>
+<table><thead><tr><th>Capacité</th><th>État</th></tr></thead><tbody><tr><td>CA racine ou secondaire ML-DSA-44/65/87</td><td><strong>Oui</strong>, Windows Server 2025 + KB5087539 (<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview">Microsoft</a>)</td></tr><tr><td>Clients</td><td>Windows 11 26H2, ou 24H2/25H2 avec KB5067036 (même source)</td></tr><tr><td>Conversion d'une CA existante</td><td><strong>Non</strong>, nouvelle installation obligatoire (même source)</td></tr><tr><td>NDES</td><td><strong>Non</strong> pour ML-DSA (même source)</td></tr><tr><td>Carte à puce, PKINIT</td><td>Non pris en charge, rester en RSA (<a href="https://www.encryptionconsulting.com/ml-dsa-support-for-your-microsoft-pki/">Encryption Consulting</a>)</td></tr><tr><td>Certificats ML-KEM et composites</td><td>Prévus, sans date (<a href="https://i3solutions.com/answers/post-quantum-readiness-microsoft-ad-cs/">i3solutions</a>, <a href="https://www.encryptionconsulting.com/ml-dsa-support-for-your-microsoft-pki/">Encryption Consulting</a>)</td></tr><tr><td>Authentification TLS par certificat ML-DSA</td><td><strong>Sources contradictoires</strong>, à tester</td></tr><tr><td>HSM</td><td>Dépend du fournisseur ; exemple publié par <a href="https://kryptus.com/wp-content/uploads/2026/06/appnote-adcs-ml-dsa-knet-en.pdf">Kryptus</a></td></tr></tbody></table>
+<p>Côté normes X.509, ML-DSA est couvert par la RFC 9881, ML-KEM par la <a href="https://mailarchive.ietf.org/arch/msg/ietf-announce/Au2XEeP8P_VnIftlPRG2ZLBaaBA/">RFC 9935</a> et les signatures composites par la <a href="https://www.rfc-editor.org/rfc/rfc10073.html">RFC 10073</a> (novembre 2026).</p>
+<h4>2.4 Stratégie recommandée : deux hiérarchies parallèles</h4>
+<p>```</p>
+<p>Hiérarchie A (existante)          Hiérarchie B (nouvelle)</p>
+<p>Racine RSA/ECC hors ligne         Racine ML-DSA-87 autonome, hors ligne</p>
+<p>│                                 │</p>
+<p>CA émettrice RSA                  CA émettrice ML-DSA-65 ou 87</p>
+<p>│                                 │</p>
+<p>Carte à puce, NDES, VPN,          Signature de code interne, OCSP,</p>
+<p>équipements, applis anciennes     puis TLS et postes compatibles</p>
+<p>```</p>
+<p>« Hybride » recouvre trois choses distinctes :</p>
+<ol><li><strong>Échange de clés hybride</strong> (X25519MLKEM768) : disponible, à déployer en premier.</li></ol>
+<ol><li><strong>Coexistence de deux PKI</strong> : le seul modèle réaliste avec AD CS aujourd'hui.</li></ol>
+<ol><li><strong>Certificats composites</strong> : normalisés, mais pas encore dans AD CS.</li></ol>
+<p>La hiérarchie B émet du ML-DSA <strong>pur</strong>. Elle ne répond donc pas, seule, à une exigence de signature hybride.</p>
+<h4>2.5 Étapes concrètes</h4>
+<p><strong>Phase 0 : assainir.</strong> Corriger d'abord les ESC. Une PKI post-quantique avec un modèle ESC1 reste compromise par une simple demande de certificat.</p>
+<p><strong>Phase 1 : inventorier</strong></p>
+<ul><li>Recenser modèles, certificats, algorithmes, durées de vie, HSM, équipements et applications.</li></ul>
+<ul><li>Classer par durée de confidentialité requise et par difficulté de remplacement.</li></ul>
+<ul><li>Ajouter une clause PQC aux achats.</li></ul>
+<p><strong>Phase 2 : protéger les flux TLS</strong></p>
+<ul><li>Passer en TLS 1.3 et activer X25519MLKEM768. Il est pris en charge par Schannel, mais <strong>désactivé par défaut</strong> (<a href="https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-supported-groups-in-windows-11-24h2-and-later">Microsoft Learn</a>).</li></ul>
+<ul><li>Sur Windows Server 2025, la FAQ Microsoft cite KB5099536 (<a href="https://techcommunity.microsoft.com/blog/post-quantum-crypto-tech-blog/windows-tls-1-3-and-post-quantum-crypto-faq/4556389">Microsoft</a>).</li></ul>
+<ul><li>Vérifier le groupe négocié : sans prise en charge des deux côtés, la connexion retombe en classique sans erreur.</li></ul>
+<p><strong>Phase 3 : piloter la hiérarchie B</strong></p>
+<p>Racine autonome, d'après le <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certification-authority">guide Microsoft</a> :</p>
+<p>```powershell</p>
+<p>Install-AdcsCertificationAuthority `</p>
+<p>-CAType StandaloneRootCA `</p>
+<p>-CACommonName "Contoso PQC Root CA" `</p>
+<p>-KeyLength 20736 `</p>
+<p>-HashAlgorithm NoHash `</p>
+<p>-CryptoProviderName "ML-DSA:87#Microsoft Software Key Storage Provider"</p>
+<p>```</p>
+<ol><li>En production, remplacer le fournisseur logiciel par le KSP de votre HSM, si sa prise en charge de ML-DSA est confirmée.</li></ol>
+<ol><li>Configurer CDP et AIA <strong>avant</strong> d'émettre, puis publier racine et CRL. †</li></ol>
+<ol><li>Installer la CA émettrice d'entreprise, faire signer sa demande par la racine, puis remettre celle-ci hors ligne.</li></ol>
+<ol><li>Contrôler le magasin <strong>NTAuth</strong> : une CA d'entreprise y est publiée automatiquement. La retirer si elle ne sert pas à l'authentification. †</li></ol>
+<ol><li>Dupliquer les modèles : Key Storage Provider, compatibilité Windows Server 2008 ou plus, usage <strong>Signature</strong> seul (<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-certificate-templates">Microsoft</a>).</li></ol>
+<ol><li>Déployer l'OCSP ML-DSA et valider avec <code>certutil -verify -urlfetch</code> (<a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/configure-ml-dsa-online-responder">Microsoft</a>).</li></ol>
+<p><strong>Phase 4 : tester les effets de taille</strong></p>
+<table><thead><tr><th></th><th>Clé publique</th><th>Signature †</th></tr></thead><tbody><tr><td>RSA-2048 †</td><td>256 o</td><td>256 o</td></tr><tr><td>ML-DSA-44</td><td>1 312 o</td><td>2 420 o</td></tr><tr><td>ML-DSA-65</td><td>1 952 o</td><td>3 309 o</td></tr><tr><td>ML-DSA-87</td><td>2 592 o</td><td>4 627 o</td></tr></tbody></table>
+<p>À vérifier en priorité : fragmentation EAP-TLS/RADIUS, pare-feu et inspection TLS, équilibreurs de charge, cartes à puce et taille de la base de la CA.</p>
+<p><strong>Phase 5 : migrer par vagues</strong></p>
+<ol><li>Signature de code interne et OCSP.</li></ol>
+<ol><li>TLS interne entre systèmes compatibles.</li></ol>
+<ol><li>Certificats de postes et d'utilisateurs, hors ouverture de session.</li></ol>
+<ol><li>Carte à puce, NDES et VPN, quand Microsoft et les éditeurs le permettront.</li></ol>
+<p>Pour chaque vague : pilote, critères de succès, et retour possible au modèle RSA.</p>
+<p><strong>Phase 6 : retirer la confiance classique.</strong> Tant que la CA RSA reste dans NTAuth et les racines de confiance, un attaquant quantique pourrait forger des certificats acceptés. La protection n'est donc effective qu'une fois cette confiance <strong>retirée</strong>, pas au moment où la CA ML-DSA est ajoutée.</p>
+<h4>2.6 Calendrier proposé</h4>
+<table><thead><tr><th>Période</th><th>Objectif</th></tr></thead><tbody><tr><td><strong>2027, 1er semestre</strong></td><td>ESC corrigés, inventaire fait, TLS hybride en pilote</td></tr><tr><td><strong>2027, 2e semestre</strong></td><td>Hiérarchie B en préproduction, HSM choisi</td></tr><tr><td><strong>2028-2029</strong></td><td>Migration par vagues, réévaluation des composites et de PKINIT</td></tr><tr><td><strong>Fin 2030</strong></td><td>Systèmes sensibles migrés</td></tr><tr><td><strong>Avant 2035</strong></td><td>Retrait complet de la hiérarchie RSA/ECC</td></tr></tbody></table>
+<h4>À retenir</h4>
+<ol><li>Corrigez les ESC maintenant : c'est le risque immédiat.</li></ol>
+<ol><li>Activez l'échange de clés hybride en TLS, sans attendre la nouvelle PKI.</li></ol>
+<ol><li>Montez une hiérarchie ML-DSA <strong>parallèle</strong>, en pilote.</li></ol>
+<ol><li>Gardez RSA pour l'ouverture de session par carte à puce et NDES.</li></ol>
+<ol><li>Évitez tout nouveau certificat RSA/ECC valide au-delà de 2035, et raccourcissez les durées de vie.</li></ol>
+
+<footer>
+Réponse produite par Claude Code 2.1.352 sur CLI-02, capturée telle quelle (seuls les caractères
+d'accents ont été restaurés depuis le pipeline PowerShell OEM → UTF-8). Les opinions sur
+la supportabilité des algorithmes post-quantiques doivent être vérifiées sur Microsoft
+Learn au moment d'un déploiement réel.
+</footer>
+</body>
+</html>

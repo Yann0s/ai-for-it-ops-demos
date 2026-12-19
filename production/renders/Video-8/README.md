@@ -199,3 +199,24 @@ Les cartons de chapitre portent le même code visuel que les autres scènes.
 - `specs/` — une spec par scène (timeline exacte, crop, vitesse, carton)
 - `e8-chapitre-complet.mp4` — l'assemblage des 7 scènes (transitions comprises)
 - `README.md` — cette description
+
+## Artefacts agents — préconisations PKI (19/12/2026)
+
+Après le tournage, les trois agents de CLI-02 ont répondu chacun aux deux mêmes
+prompts : (1) recherche Web sur les best practices PKI AD CS — durcissement et
+résistance aux attaques ESC —, (2) méthode d'évolution de l'infra pour lutter contre
+les risques post-quantique. Réponses capturées telles quelles, accents restaurés
+(pipeline OEM → UTF-8).
+
+| Fichier | Agent | Contenu |
+|---|---|---|
+| `AGY-PKI-Preco.html` | Antigravity 1.6.1 | 24,9 Ko — 2 parties, table ESC1→ESC16, sources par partie |
+| `Claude-PKI-Preco.html` | Claude Code 2.1.352 | 15,1 Ko — 6 tableaux, 28 liens ; note honnête : WebSearch oui, WebFetch bloqué par permissions |
+| `Vibe-PKI-Preco.html` | Mistral Vibe 3.2.6 | 9,7 Ko — 16 liens ; recherche web faite, MCP non utilisé conformément à la consigne |
+
+Exécution : non-interactive (`agy -p --output-format text`, `claude -p --allowedTools
+WebSearch`, `vibe -p`), tâches planifiées dans la session console de CLI-02 — le mode
+tâche planifiée est nécessaire pour que Vibe accède au keyring (session interactive),
+tout lancement `Start-Process` depuis SSH meurt à la fermeture de la session.
+Les sources brutes des trois réponses sont dans `preco-src/`. Copies également posées
+sur CLI-02 dans `C:\Lab`.
